@@ -140,3 +140,43 @@ label.botao-sec.arquivo { margin-bottom: 10px; }
   .card, .botao-comprar { transition: none; }
   .modal-caixa { animation: none; }
 }
+
+/* Animação 3D — enfeite progressivo: conteúdo nasce visível, efeito só ao passar mouse/dedo */
+.topo { position: relative; overflow: hidden; }
+.topo::before, .topo::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(249,115,22,.45), rgba(249,115,22,0) 70%);
+}
+.topo::before { width: 420px; height: 420px; top: -210px; left: -120px; }
+.topo::after { width: 380px; height: 380px; bottom: -220px; right: -100px; background: radial-gradient(circle, rgba(59,130,246,.5), rgba(59,130,246,0) 70%); }
+.perfil { position: relative; z-index: 1; }
+.avatar { animation: flutuar 3.6s ease-in-out infinite; }
+@keyframes flutuar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.grade { perspective: 1100px; }
+.card {
+  transform-style: preserve-3d; will-change: transform;
+  transition: transform .18s ease-out, box-shadow .25s ease;
+}
+.card.inclinando { transition: transform .06s linear, box-shadow .25s ease; box-shadow: 0 30px 55px rgba(15,30,61,.32); }
+.card-foto { overflow: hidden; }
+.card-foto img { transition: transform .45s ease; }
+.card:hover .card-foto img, .card.inclinando .card-foto img { transform: scale(1.07); }
+.card-foto::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -80%; width: 55%;
+  background: linear-gradient(105deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0));
+  transform: skewX(-18deg); pointer-events: none;
+}
+.card:hover .card-foto::after, .card.inclinando .card-foto::after { left: 125%; transition: left .7s ease; }
+.card .selo { transform: translateZ(38px); animation: selo-pulsa 2.4s ease-in-out infinite; }
+@keyframes selo-pulsa { 0%,100% { scale: 1; } 50% { scale: 1.07; } }
+.card-corpo { transform: translateZ(26px); }
+.botao-comprar { transition: transform .18s ease, box-shadow .18s ease; }
+.botao-comprar:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 14px 28px rgba(249,115,22,.5); }
+.chip { transition: transform .18s ease, background .18s ease; }
+.chip:hover { transform: translateY(-2px); }
+.social { transition: transform .18s ease, background .18s ease; }
+.social:hover { transform: translateY(-2px) scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .avatar, .card .selo { animation: none; }
+  .card, .card-foto img, .botao-comprar, .chip, .social { transition: none; }
+}

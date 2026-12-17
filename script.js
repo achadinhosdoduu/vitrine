@@ -139,6 +139,32 @@
     }
     $("vazio").hidden = achou > 0;
     $("titulo-secao").textContent = busca ? 'Resultados para "' + busca + '"' : TITULOS[filtro];
+    ligar3D();
+  }
+
+
+  /* Inclinação 3D dos cards seguindo mouse/dedo (só enfeite) */
+  function ligar3D() {
+    if (!window.PointerEvent) return;
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        card.addEventListener("pointermove", function (ev) {
+          var r = card.getBoundingClientRect();
+          var x = (ev.clientX - r.left) / r.width - 0.5;
+          var y = (ev.clientY - r.top) / r.height - 0.5;
+          card.className = "card inclinando";
+          card.style.transform = "rotateY(" + (x * 14) + "deg) rotateX(" + (-y * 12) + "deg) translateY(-6px) scale(1.02)";
+        });
+        function soltar() {
+          card.className = "card";
+          card.style.transform = "";
+        }
+        card.addEventListener("pointerleave", soltar);
+        card.addEventListener("pointercancel", soltar);
+        card.addEventListener("pointerup", soltar);
+      })(cards[i]);
+    }
   }
 
   function achar(id) {
