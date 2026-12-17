@@ -275,7 +275,7 @@
     $("admin").hidden = true;
     document.body.style.overflow = "";
   }
-  $("abrir-admin").addEventListener("click", abrirAdmin);
+  if (/[?&]admin=1/.test(location.search)) abrirAdmin();
   var fechadoresAdmin = document.querySelectorAll("[data-fechar-admin]");
   for (var a = 0; a < fechadoresAdmin.length; a++) fechadoresAdmin[a].addEventListener("click", fecharAdmin);
 
