@@ -180,3 +180,11 @@ label.botao-sec.arquivo { margin-bottom: 10px; }
   .avatar, .card .selo { animation: none; }
   .card, .card-foto img, .botao-comprar, .chip, .social { transition: none; }
 }
+
+.promo-banner{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;background:linear-gradient(135deg,#c1121f,#e8590c);color:#fff;border-radius:18px;padding:16px 14px;margin:14px 0 4px;text-decoration:none;box-shadow:0 10px 24px rgba(193,18,31,.35);animation:promoPulso 1.6s ease-in-out infinite}
+.promo-titulo{font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.promo-preco{font-size:1rem}
+.promo-preco strong{font-size:1.5rem}
+.promo-contagem{font-weight:800;font-size:1.25rem;background:rgba(0,0,0,.28);border-radius:999px;padding:4px 16px;font-variant-numeric:tabular-nums}
+@keyframes promoPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@media (prefers-reduced-motion:reduce){.promo-banner{animation:none}}
