@@ -137,29 +137,53 @@
     return esc(p.preco);
   }
 
+  var SECOES = [
+    { categoria: "kiwify", titulo: "📚 Cursos e Receitas", subtitulo: "Produtos digitais: você recebe o acesso pelo celular, sem esperar entrega." },
+    { categoria: "shopee", titulo: "🧡 Achadinhos Shopee", subtitulo: "Produtos físicos: você compra na Shopee e recebe em casa." },
+    { categoria: "outros", titulo: "🛍️ Outros achadinhos", subtitulo: "Mais ofertas selecionadas pra você." }
+  ];
+
+  function cardHtml(p) {
+    return '<div class="card-foto">' +
+        (p.selo ? '<span class="selo">' + esc(p.selo) + "</span>" : "") +
+        '<img src="' + esc(p.imagem || "assets/logo.png") + '" alt="' + esc(p.nome) + '" loading="lazy">' +
+      "</div>" +
+      '<div class="card-corpo">' +
+        "<h3>" + esc(p.nome) + "</h3>" +
+        "<p>" + esc(p.descricao) + "</p>" +
+        (p.preco ? '<div class="preco">' + precoHtml(p) + "</div>" : "") +
+        '<a class="botao-comprar" href="' + esc(p.link) + '" target="_blank" rel="noopener">COMPRAR AGORA</a>' +
+      "</div>";
+  }
+
   function renderizar() {
-    var grade = $("grade");
-    grade.innerHTML = "";
+    var secoes = $("secoes");
+    secoes.innerHTML = "";
     var achou = 0;
-    for (var i = 0; i < produtos.length; i++) {
-      var p = produtos[i];
-      if (!visivel(p)) continue;
-      achou++;
-      var card = document.createElement("article");
-      card.className = "card";
-      card.setAttribute("data-id", p.id);
-      card.innerHTML =
-        '<div class="card-foto">' +
-          (p.selo ? '<span class="selo">' + esc(p.selo) + "</span>" : "") +
-          '<img src="' + esc(p.imagem || "assets/logo.png") + '" alt="' + esc(p.nome) + '" loading="lazy">' +
-        "</div>" +
-        '<div class="card-corpo">' +
-          "<h3>" + esc(p.nome) + "</h3>" +
-          "<p>" + esc(p.descricao) + "</p>" +
-          (p.preco ? '<div class="preco">' + precoHtml(p) + "</div>" : "") +
-          '<a class="botao-comprar" href="' + esc(p.link) + '" target="_blank" rel="noopener">COMPRAR AGORA</a>' +
-        "</div>";
-      grade.appendChild(card);
+    for (var s = 0; s < SECOES.length; s++) {
+      var sec = SECOES[s];
+      var itens = [];
+      for (var i = 0; i < produtos.length; i++) {
+        var p = produtos[i];
+        var cat = (p.categoria === "shopee" || p.categoria === "kiwify") ? p.categoria : "outros";
+        if (cat === sec.categoria && visivel(p)) itens.push(p);
+      }
+      if (!itens.length) continue;
+      achou += itens.length;
+      var bloco = document.createElement("section");
+      bloco.className = "secao-produtos secao-" + sec.categoria;
+      bloco.innerHTML =
+        '<div class="secao-cabecalho"><h2>' + esc(sec.titulo) + "</h2><p>" + esc(sec.subtitulo) + "</p></div>" +
+        '<div class="grade"></div>';
+      var grade = bloco.querySelector(".grade");
+      for (var j = 0; j < itens.length; j++) {
+        var card = document.createElement("article");
+        card.className = "card";
+        card.setAttribute("data-id", itens[j].id);
+        card.innerHTML = cardHtml(itens[j]);
+        grade.appendChild(card);
+      }
+      secoes.appendChild(bloco);
     }
     $("vazio").hidden = achou > 0;
     $("titulo-secao").textContent = busca ? 'Resultados para "' + busca + '"' : TITULOS[filtro];
@@ -216,6 +240,9 @@
       ? ["Toque em COMPRAR AGORA e pague no Pix ou cartão.", "Você recebe o ebook no seu e-mail e na área de membros.", "Baixe o PDF e estude pelo celular, 20 minutinhos por dia."]
       : ["Toque em COMPRAR AGORA e pague no Pix ou cartão.", "Você recebe as receitas no seu e-mail, com acesso imediato.", "Abra pelo celular e faça passo a passo em casa."];
     $("modal-como").innerHTML = passos.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    $("modal-como-nota").textContent = tipo === "fisico"
+      ? "Produto físico da Shopee: a entrega é feita pela loja, com rastreio no aplicativo."
+      : "Produto digital: nada chega pelos Correios, você acessa pelo celular.";
     $("modal").hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -224,7 +251,7 @@
     document.body.style.overflow = "";
   }
 
-  $("grade").addEventListener("click", function (ev) {
+  $("secoes").addEventListener("click", function (ev) {
     var alvo = ev.target;
     if (alvo.className && String(alvo.className).indexOf("botao-comprar") !== -1) return; // compra direto
     var card = alvo;

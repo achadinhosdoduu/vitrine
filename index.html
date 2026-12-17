@@ -9,7 +9,7 @@
 <meta property="og:description" content="Produtos selecionados, ofertas e achadinhos num link só.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg?v=3">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
   </section>
 
   <h2 class="titulo-secao" id="titulo-secao">Produtos em destaque</h2>
-  <section id="grade" class="grade" aria-live="polite"></section>
+  <div id="secoes" aria-live="polite"></div>
   <p id="vazio" class="vazio" hidden>Nenhum produto encontrado aqui ainda. Tenta outra busca ou categoria 🙂</p>
 
   <footer class="rodape">
@@ -55,7 +55,7 @@
       <span id="modal-selo" class="selo"></span>
       <h3 id="modal-nome"></h3>
       <p id="modal-desc"></p>
-      <div class="como-funciona"><h4>📣 Como funciona</h4><ol id="modal-como"></ol><p class="como-nota">Produto digital: nada chega pelos Correios, você acessa pelo celular.</p></div>
+      <div class="como-funciona"><h4>📣 Como funciona</h4><ol id="modal-como"></ol><p class="como-nota" id="modal-como-nota">Produto digital: nada chega pelos Correios, você acessa pelo celular.</p></div>
       <p id="modal-preco" class="preco"></p>
       <a id="modal-comprar" class="botao-comprar" href="#" target="_blank" rel="noopener">COMPRAR AGORA</a>
     </div>
@@ -133,6 +133,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

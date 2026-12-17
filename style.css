@@ -221,3 +221,14 @@ label.botao-sec.arquivo { margin-bottom: 10px; }
 .como-funciona h4{margin:0 0 8px;color:#c2410c;font-size:17px}
 .como-funciona ol{margin:0;padding-left:22px;color:#334155;line-height:1.55;font-size:15px}
 .como-nota{margin:10px 0 0;color:#64748b;font-size:13.5px}
+
+/* Seções separadas: Kiwify (digital) x Shopee (físico) */
+.secao-produtos{margin:8px 0 30px;border-radius:26px;padding:20px 14px 6px}
+.secao-kiwify{background:linear-gradient(180deg,#eef6ff,#f8fbff);border:2px solid #bfdbfe}
+.secao-shopee{background:linear-gradient(180deg,#fff4ec,#fffaf5);border:2px solid #fed7aa}
+.secao-outros{background:#f8fafc;border:2px solid #e2e8f0}
+.secao-cabecalho{text-align:center;margin:2px 0 18px}
+.secao-cabecalho h2{font-size:26px;color:#1b3a6b;margin-bottom:6px}
+.secao-shopee .secao-cabecalho h2{color:#c2410c}
+.secao-cabecalho p{color:#64748b;font-size:15px;max-width:560px;margin:0 auto;line-height:1.45}
+@media (min-width:640px){.secao-produtos{padding:24px 22px 8px}}
