@@ -53,6 +53,18 @@
       selo: "Parceiro",
       destaque: true,
       oferta: true
+    },
+    {
+      id: "creatina-dark-lab-300g",
+      nome: "Creatina Dark Lab 300g",
+      descricao: "Creatina monohidratada pura, pote de 300g. Produto físico: você compra na Shopee e recebe em casa.",
+      preco: "R$ 39,90",
+      link: "https://s.shopee.com.br/5VXkmg1uV7",
+      imagem: "assets/creatina.jpg?v=4",
+      categoria: "shopee",
+      selo: "Shopee",
+      destaque: true,
+      oferta: true
     }
   ];
 
@@ -63,7 +75,7 @@
     tiktok: "https://www.tiktok.com/@dudinhotktk"
   };
 
-  var CHAVE_PRODUTOS = "vitrineDuuProdutosV5";
+  var CHAVE_PRODUTOS = "vitrineDuuProdutosV6";
   var CHAVE_LOJA = "vitrineDuuLojaV1";
   var CHAVE_SENHA = "vitrineDuuSenhaV1";
   var SENHA_PADRAO = "duu123";
@@ -195,8 +207,10 @@
     $("modal-desc").textContent = p.descricao;
     $("modal-preco").innerHTML = precoHtml(p);
     $("modal-comprar").href = p.link;
-    var tipo = /curso/i.test(p.nome + " " + (p.selo || "")) ? "curso" : (/matem/i.test(p.nome) ? "ebook" : "receitas");
-    var passos = tipo === "curso"
+    var tipo = p.categoria === "shopee" ? "fisico" : (/curso/i.test(p.nome + " " + (p.selo || "")) ? "curso" : (/matem/i.test(p.nome) ? "ebook" : "receitas"));
+    var passos = tipo === "fisico"
+      ? ["Toque em COMPRAR AGORA pra abrir o produto na Shopee.", "Confira o preço e o frete, e finalize a compra na Shopee.", "Pronto: o produto chega na sua casa, com rastreio pelo aplicativo."]
+      : tipo === "curso"
       ? ["Toque em COMPRAR AGORA e pague no Pix ou cartão.", "Você recebe o acesso ao curso no seu e-mail.", "Assista às aulas pelo celular, no seu ritmo, e pratique passo a passo."]
       : tipo === "ebook"
       ? ["Toque em COMPRAR AGORA e pague no Pix ou cartão.", "Você recebe o ebook no seu e-mail e na área de membros.", "Baixe o PDF e estude pelo celular, 20 minutinhos por dia."]
