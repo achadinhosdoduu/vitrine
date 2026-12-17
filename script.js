@@ -207,6 +207,13 @@
     $("modal-desc").textContent = p.descricao;
     $("modal-preco").innerHTML = precoHtml(p);
     $("modal-comprar").href = p.link;
+    var tipo = /curso/i.test(p.nome + " " + (p.selo || "")) ? "curso" : (/matem/i.test(p.nome) ? "ebook" : "receitas");
+    var passos = tipo === "curso"
+      ? ["Toque em COMPRAR AGORA e pague no Pix ou cartão.", "Você recebe o acesso ao curso no seu e-mail.", "Assista às aulas pelo celular, no seu ritmo, e pratique passo a passo."]
+      : tipo === "ebook"
+      ? ["Toque em COMPRAR AGORA e pague no Pix ou cartão.", "Você recebe o ebook no seu e-mail e na área de membros.", "Baixe o PDF e estude pelo celular, 20 minutinhos por dia."]
+      : ["Toque em COMPRAR AGORA e pague no Pix ou cartão.", "Você recebe as receitas no seu e-mail, com acesso imediato.", "Abra pelo celular e faça passo a passo em casa."];
+    $("modal-como").innerHTML = passos.map(function (s) { return "<li>" + s + "</li>"; }).join("");
     $("modal").hidden = false;
     document.body.style.overflow = "hidden";
   }
