@@ -277,3 +277,7 @@ body{background:#0a0a0a;background:linear-gradient(180deg,#000 0%,#1a0505 340px,
 #area-shopee .secao-cabecalho h2{color:#c2410c}
 #area-kiwify .secao-cabecalho h2{color:#1d4ed8}
 .secao-produtos .categorias{margin:0 0 18px}
+
+/* Etapas 1-2: preco conferido + produto desativado no painel */
+.preco-conferido{font-size:12px;color:#737373;margin:-6px 0 12px}
+.lista-admin li.inativo{opacity:.55}

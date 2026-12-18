@@ -9,7 +9,7 @@
 <meta property="og:description" content="Produtos selecionados, ofertas e achadinhos num link só.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg?v=3">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -73,7 +73,7 @@
   <p id="vazio" class="vazio" hidden>Nenhum produto encontrado. Tenta outra busca 🙂</p>
 
   <footer class="rodape">
-    <p>Achadinhos do Duu • Alguns links são de afiliado: comprando por eles, você ajuda a vitrine sem pagar nada a mais.</p><p>🔒 O pagamento é feito só na Shopee ou na Kiwify oficial, ao tocar em comprar. Nunca pedimos Pix ou dados por mensagem.</p>
+    <p>Achadinhos do Duu • Alguns links são de afiliado: comprando por eles, você ajuda a vitrine sem pagar nada a mais.</p><p>🔒 O pagamento é feito só na Shopee ou na Kiwify oficial, ao tocar em comprar. Nunca pedimos Pix ou dados por mensagem.</p><p>Preços conferidos na data indicada em cada produto e sujeitos a alteração na Shopee/Kiwify — vale o preço da página oficial ao comprar.</p>
   </footer>
 </main>
 
@@ -88,8 +88,8 @@
       <h3 id="modal-nome"></h3>
       <p id="modal-desc"></p>
       <div class="como-funciona"><h4>📣 Como funciona</h4><ol id="modal-como"></ol><p class="como-nota" id="modal-como-nota">Produto digital: nada chega pelos Correios, você acessa pelo celular.</p></div>
-      <p id="modal-loja" class="loja-info"></p><p id="modal-preco" class="preco"></p>
-      <a id="modal-comprar" class="botao-comprar" href="#" target="_blank" rel="noopener">COMPRAR AGORA</a>
+      <p id="modal-loja" class="loja-info"></p><p id="modal-preco" class="preco"></p><p id="modal-preco-conferido" class="preco-conferido"></p>
+      <a id="modal-comprar" class="botao-comprar" href="#" target="_blank" rel="noopener sponsored">COMPRAR PRODUTO</a>
     </div>
   </article>
 </div>
@@ -116,6 +116,7 @@
           <label>Descrição <textarea id="p-desc" rows="3" placeholder="Descreva o produto em poucas palavras"></textarea></label>
           <label>Preço (texto livre, pode deixar vazio) <input id="p-preco" placeholder="Ex.: R$ 19,90"></label>
           <label>Preço promocional (opcional) <input id="p-preco-promo" placeholder="Ex.: R$ 14,90"></label>
+          <label>Preço conferido em <input id="p-preco-conferido" placeholder="Ex.: 18/12/2026"></label>
           <label>URL do vídeo MP4 (opcional) <input id="p-video" type="url" placeholder="https://.../video.mp4"></label>
           <label>Link de afiliado / compra <input id="p-link" type="url" required placeholder="https://..."></label>
           <label>Área / plataforma
@@ -149,6 +150,7 @@
           <img id="p-preview" class="preview" alt="Prévia da imagem" hidden>
           <label class="check"><input id="p-destaque" type="checkbox"> ⭐ Produto em destaque</label>
           <label class="check"><input id="p-oferta" type="checkbox"> 🔥 É oferta especial</label>
+          <label class="check"><input id="p-ativo" type="checkbox" checked> ✅ Produto ativo (aparece na vitrine)</label>
           <div class="linha-botoes">
             <button class="botao-comprar" type="submit">Salvar produto</button>
             <button class="botao-sec" type="button" id="p-cancelar">Limpar</button>
@@ -185,6 +187,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
