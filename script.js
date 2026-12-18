@@ -126,8 +126,6 @@
   function aplicarLoja() {
     $("loja-nome").textContent = loja.nome;
     $("loja-desc").textContent = loja.descricao;
-    $("link-instagram").href = loja.instagram;
-    $("link-tiktok").href = loja.tiktok;
     document.title = loja.nome + " — Vitrine Digital";
   }
 
