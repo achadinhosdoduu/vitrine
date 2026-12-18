@@ -34,6 +34,12 @@
       <button class="chip" data-filtro="kiwify">💚 Kiwify</button>
       <button class="chip" data-filtro="shopee">🧡 Shopee</button>
       <button class="chip" data-filtro="ofertas">🔥 Ofertas</button>
+      <button class="chip" data-filtro="eletronicos">🎧 Eletrônicos</button>
+      <button class="chip" data-filtro="casa-cozinha">🏠 Casa e cozinha</button>
+      <button class="chip" data-filtro="fitness">💪 Fitness</button>
+      <button class="chip" data-filtro="beleza">💄 Beleza</button>
+      <button class="chip" data-filtro="acessorios">🔌 Acessórios</button>
+      <button class="chip" data-filtro="moda">👕 Moda</button>
     </div>
   </section>
 
@@ -95,6 +101,21 @@
               <option value="outros">Outros</option>
             </select>
           </label>
+          <label>Subcategoria
+            <select id="p-subcategoria">
+              <option value="">Sem subcategoria</option>
+              <option value="eletronicos">Eletrônicos</option>
+              <option value="casa-cozinha">Casa e cozinha</option>
+              <option value="fitness">Fitness</option>
+              <option value="beleza">Beleza</option>
+              <option value="acessorios">Acessórios</option>
+              <option value="moda">Moda</option>
+              <option value="beleza-curso">Beleza (curso)</option>
+              <option value="culinaria-ebook">Culinária (ebook)</option>
+              <option value="culinaria-receitas">Culinária (receitas)</option>
+              <option value="artesanato-receitas">Artesanato (receitas)</option>
+            </select>
+          </label>
           <label>Selo (opcional) <input id="p-selo" placeholder="Ex.: Produto nosso, Parceiro, Novo"></label>
           <label>Imagem por link (URL) <input id="p-imagem" type="url" placeholder="https://.../foto.jpg"></label>
           <label>…ou enviar imagem do aparelho <input id="p-arquivo" type="file" accept="image/*"></label>
@@ -137,6 +158,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
