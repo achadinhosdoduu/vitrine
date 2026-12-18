@@ -115,17 +115,55 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  var produtos = ler(CHAVE_PRODUTOS, null) || PRODUTOS_PADRAO.slice();
-  produtos.forEach(function(p){ if(p.video===undefined)p.video=""; if(p.precoPromo===undefined)p.precoPromo=""; });
-  var loja = ler(CHAVE_LOJA, null) || LOJA_PADRAO;
+  /* Produtos salvos em versões antigas podem vir incompletos, com campos
+     faltando ou categoria em outro formato. Normaliza e completa com os
+     produtos padrão que faltarem, pra grade nunca abrir vazia. */
+  function normalizarProdutos(lista) {
+    if (!lista || typeof lista.length !== "number" || !lista.length) return null;
+    var validos = [];
+    for (var i = 0; i < lista.length; i++) {
+      var p = lista[i];
+      if (!p || typeof p !== "object" || !p.nome || !p.link) continue;
+      p.id = String(p.id || ("p" + i));
+      p.nome = String(p.nome);
+      p.descricao = String(p.descricao || "");
+      p.preco = p.preco == null ? "" : String(p.preco);
+      p.precoPromo = p.precoPromo == null ? "" : String(p.precoPromo);
+      p.video = p.video == null ? "" : String(p.video);
+      p.imagem = p.imagem == null ? "" : String(p.imagem);
+      p.selo = p.selo == null ? "" : String(p.selo);
+      p.subcategoria = String(p.subcategoria || "").toLowerCase().trim();
+      p.categoria = String(p.categoria || "").toLowerCase().trim();
+      if (p.categoria !== "shopee" && p.categoria !== "kiwify") {
+        p.categoria = /kiwify/i.test(p.link) ? "kiwify" : "shopee";
+      }
+      validos.push(p);
+    }
+    return validos.length ? validos : null;
+  }
+  var produtos = normalizarProdutos(ler(CHAVE_PRODUTOS, null)) || PRODUTOS_PADRAO.slice();
+  (function completarPadrao() {
+    var ids = {};
+    produtos.forEach(function (p) { ids[p.id] = true; });
+    PRODUTOS_PADRAO.forEach(function (p) {
+      if (!ids[p.id]) produtos.push(p);
+    });
+  })();
+  var lojaSalva = ler(CHAVE_LOJA, null);
+  var loja = (lojaSalva && typeof lojaSalva === "object") ? lojaSalva : LOJA_PADRAO;
+  if (!loja.nome) loja.nome = LOJA_PADRAO.nome;
+  if (loja.descricao == null) loja.descricao = LOJA_PADRAO.descricao;
+  /* Abertura sempre em "Todos": nenhum filtro/busca salvo pode esconder produtos. */
   var filtros = { shopee: "todos", kiwify: "todos" };
   var busca = "";
   var imagemEnviada = ""; // data URL da imagem escolhida no painel
 
 
   function aplicarLoja() {
-    $("loja-nome").textContent = loja.nome;
-    $("loja-desc").textContent = loja.descricao;
+    /* Null-safe: um elemento faltando nunca pode travar a renderização. */
+    var nome = $("loja-nome"), desc = $("loja-desc");
+    if (nome) nome.textContent = loja.nome;
+    if (desc) desc.textContent = loja.descricao;
     document.title = loja.nome + " — Vitrine Digital";
   }
 
@@ -181,6 +219,7 @@
 
   function renderizarArea(area) {
     var grade = $("grade-" + area);
+    if (!grade) return 0;
     grade.innerHTML = "";
     var achou = 0;
     for (var i = 0; i < produtos.length; i++) {
@@ -193,13 +232,15 @@
       card.innerHTML = cardHtml(p, filtros[area] === "ofertas");
       grade.appendChild(card);
     }
-    $("vazio-" + area).hidden = achou > 0;
+    var vazioArea = $("vazio-" + area);
+    if (vazioArea) vazioArea.hidden = achou > 0;
     return achou;
   }
 
   function renderizar() {
     var total = renderizarArea("shopee") + renderizarArea("kiwify");
     var outros = $("secoes-outros");
+    if (!outros) return;
     outros.innerHTML = "";
     var itensOutros = produtos.filter(function (p) {
       return p.categoria !== "shopee" && p.categoria !== "kiwify" && visivel(p, "outros");
@@ -219,7 +260,8 @@
       outros.appendChild(bloco);
       total += itensOutros.length;
     }
-    $("vazio").hidden = total > 0;
+    var vazio = $("vazio");
+    if (vazio) vazio.hidden = total > 0;
     ligar3D();
   }
 
@@ -562,7 +604,29 @@
     toast("Senha trocada ✅");
   });
 
-  aplicarLoja();
-
-  renderizar();
+  /* Inicialização: força "Todos" nas duas áreas, limpa a busca e renderiza
+     já na abertura — sem depender de clique nem de filtro salvo. */
+  function iniciar() {
+    filtros = { shopee: "todos", kiwify: "todos" };
+    busca = "";
+    var campoBusca = $("busca");
+    if (campoBusca) campoBusca.value = "";
+    var todosChips = document.querySelectorAll(".chip[data-area]");
+    for (var i = 0; i < todosChips.length; i++) {
+      var ativo = todosChips[i].getAttribute("data-filtro") === "todos";
+      todosChips[i].className = ativo ? "chip ativo" : "chip";
+    }
+    try { aplicarLoja(); } catch (e) {}
+    renderizar();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciar);
+  } else {
+    iniciar();
+  }
+  /* iPhone/Safari pode restaurar a página do cache (bfcache) sem rodar o
+     script de novo; garante a grade cheia também nesse retorno. */
+  window.addEventListener("pageshow", function (ev) {
+    if (ev.persisted) iniciar();
+  });
 })();
