@@ -9,7 +9,7 @@
 <meta property="og:description" content="Produtos selecionados, ofertas e achadinhos num link só.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg?v=3">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
     </div>
   </section>
 
+  <section id="ofertas" aria-label="Ofertas imperdíveis"></section>
   <h2 class="titulo-secao" id="titulo-secao">Produtos em destaque</h2>
   <div id="secoes" aria-live="polite"></div>
   <p id="vazio" class="vazio" hidden>Nenhum produto encontrado aqui ainda. Tenta outra busca ou categoria 🙂</p>
@@ -51,12 +52,13 @@
   <article class="modal-caixa">
     <button class="modal-x" data-fechar aria-label="Fechar">✕</button>
     <img id="modal-img" class="modal-img" alt="">
+    <div id="modal-video-area" hidden><video id="modal-video" controls playsinline preload="none" style="width:100%;display:block;background:#000"></video></div>
     <div class="modal-corpo">
       <span id="modal-selo" class="selo"></span>
       <h3 id="modal-nome"></h3>
       <p id="modal-desc"></p>
       <div class="como-funciona"><h4>📣 Como funciona</h4><ol id="modal-como"></ol><p class="como-nota" id="modal-como-nota">Produto digital: nada chega pelos Correios, você acessa pelo celular.</p></div>
-      <p id="modal-preco" class="preco"></p>
+      <p id="modal-loja" class="loja-info"></p><p id="modal-preco" class="preco"></p>
       <a id="modal-comprar" class="botao-comprar" href="#" target="_blank" rel="noopener">COMPRAR AGORA</a>
     </div>
   </article>
@@ -83,6 +85,8 @@
           <label>Nome do produto <input id="p-nome" required placeholder="Ex.: Ebook de receitas"></label>
           <label>Descrição <textarea id="p-desc" rows="3" placeholder="Descreva o produto em poucas palavras"></textarea></label>
           <label>Preço (texto livre, pode deixar vazio) <input id="p-preco" placeholder="Ex.: R$ 19,90"></label>
+          <label>Preço promocional (opcional) <input id="p-preco-promo" placeholder="Ex.: R$ 14,90"></label>
+          <label>URL do vídeo MP4 (opcional) <input id="p-video" type="url" placeholder="https://.../video.mp4"></label>
           <label>Link de afiliado / compra <input id="p-link" type="url" required placeholder="https://..."></label>
           <label>Categoria
             <select id="p-categoria">
@@ -133,6 +137,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

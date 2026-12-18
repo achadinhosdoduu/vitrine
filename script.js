@@ -97,6 +97,7 @@
   }
 
   var produtos = ler(CHAVE_PRODUTOS, null) || PRODUTOS_PADRAO.slice();
+  produtos.forEach(function(p){ if(p.video===undefined)p.video=""; if(p.precoPromo===undefined)p.precoPromo=""; });
   var loja = ler(CHAVE_LOJA, null) || LOJA_PADRAO;
   var filtro = "todos";
   var busca = "";
@@ -130,6 +131,7 @@
   }
 
   function precoHtml(p) {
+    if (p.precoPromo) return (p.preco?'<span class="preco-antigo">'+esc(p.preco)+'</span>':"")+esc(p.precoPromo);
     if (!p.preco) return "";
     if (p.preco.toLowerCase().indexOf("a partir de") === 0) {
       return '<span class="apartir">a partir de</span>' + esc(p.preco.slice(11));
@@ -143,20 +145,33 @@
     { categoria: "outros", titulo: "🛍️ Outros achadinhos", subtitulo: "Mais ofertas selecionadas pra você." }
   ];
 
-  function cardHtml(p) {
+  function cardHtml(p, oferta) {
     return '<div class="card-foto">' +
         (p.selo ? '<span class="selo">' + esc(p.selo) + "</span>" : "") +
         '<img src="' + esc(p.imagem || "assets/logo.png") + '" alt="' + esc(p.nome) + '" loading="lazy">' +
+        '<span class="loja-badge">' + (p.categoria==="shopee"?"🧡 Shopee":p.categoria==="kiwify"?"💚 Kiwify":"🛍️ Loja") + "</span>" +
+        (p.video ? '<button type="button" class="btn-video" data-video="'+esc(p.id)+'" aria-label="Assistir vídeo">▶ Vídeo</button>' : "") +
       "</div>" +
       '<div class="card-corpo">' +
         "<h3>" + esc(p.nome) + "</h3>" +
         "<p>" + esc(p.descricao) + "</p>" +
         (p.preco ? '<div class="preco">' + precoHtml(p) + "</div>" : "") +
-        '<a class="botao-comprar" href="' + esc(p.link) + '" target="_blank" rel="noopener">COMPRAR AGORA</a>' +
+        '<a class="botao-comprar" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + (oferta?"VER OFERTA":"COMPRAR AGORA") + '</a>' +
       "</div>";
   }
 
   function renderizar() {
+    var of=$("ofertas"); of.innerHTML="";
+    if(!busca && filtro==="todos"){
+      var dest=produtos.filter(function(p){return p.oferta||p.destaque;});
+      if(dest.length){
+        var b=document.createElement("section"); b.className="secao-produtos secao-ofertas";
+        b.innerHTML='<div class="secao-cabecalho"><h2>🔥 OFERTAS IMPERDÍVEIS</h2><p>Produtos em destaque selecionados pra você.</p></div><div class="grade"></div>';
+        var g=b.querySelector(".grade");
+        dest.forEach(function(p){var c=document.createElement("article");c.className="card";c.setAttribute("data-id",p.id);c.innerHTML=cardHtml(p,true);g.appendChild(c);});
+        of.appendChild(b);
+      }
+    }
     var secoes = $("secoes");
     secoes.innerHTML = "";
     var achou = 0;
@@ -221,7 +236,7 @@
   }
 
   /* Janelinha de detalhe */
-  function abrirModal(p) {
+  function abrirModal(p, tocarVideo) {
     $("modal-img").src = p.imagem || "assets/logo.png";
     $("modal-img").alt = p.nome;
     var selo = $("modal-selo");
@@ -231,6 +246,10 @@
     $("modal-desc").textContent = p.descricao;
     $("modal-preco").innerHTML = precoHtml(p);
     $("modal-comprar").href = p.link;
+    $("modal-loja").textContent = p.categoria==="shopee" ? "🧡 Loja: Shopee — produto físico, recebe em casa" : p.categoria==="kiwify" ? "💚 Loja: Kiwify — produto digital, acesso pelo celular" : "🛍️ Loja parceira";
+    var va=$("modal-video-area"), vv=$("modal-video");
+    if(p.video){ va.hidden=false; if(vv.getAttribute("src")!==p.video) vv.src=p.video; vv.poster=p.imagem||""; if(tocarVideo){ var pr=vv.play(); if(pr&&pr.catch)pr.catch(function(){}); } }
+    else { va.hidden=true; vv.pause(); vv.removeAttribute("src"); }
     var tipo = p.categoria === "shopee" ? "fisico" : (/curso/i.test(p.nome + " " + (p.selo || "")) ? "curso" : (/matem/i.test(p.nome) ? "ebook" : "receitas"));
     var passos = tipo === "fisico"
       ? ["Toque em COMPRAR AGORA pra abrir o produto na Shopee.", "Confira o preço e o frete, e finalize a compra na Shopee.", "Pronto: o produto chega na sua casa, com rastreio pelo aplicativo."]
@@ -247,11 +266,14 @@
     document.body.style.overflow = "hidden";
   }
   function fecharModal() {
+    var vv=$("modal-video"); if(vv) vv.pause();
     $("modal").hidden = true;
     document.body.style.overflow = "";
   }
 
-  $("secoes").addEventListener("click", function (ev) {
+  function cliqueCard(ev) {
+    var vb=ev.target;
+    if(vb.getAttribute && vb.getAttribute("data-video")){ var pv=achar(vb.getAttribute("data-video")); if(pv) abrirModal(pv,true); return; }
     var alvo = ev.target;
     if (alvo.className && String(alvo.className).indexOf("botao-comprar") !== -1) return; // compra direto
     var card = alvo;
@@ -261,7 +283,9 @@
     if (!card) return;
     var p = achar(card.getAttribute("data-id"));
     if (p) abrirModal(p);
-  });
+  }
+  $("secoes").addEventListener("click", cliqueCard);
+  $("ofertas").addEventListener("click", cliqueCard);
 
   var fechadores = document.querySelectorAll("[data-fechar]");
   for (var f = 0; f < fechadores.length; f++) fechadores[f].addEventListener("click", fecharModal);
@@ -327,7 +351,7 @@
 
   function limparForm() {
     $("p-id").value = ""; $("p-nome").value = ""; $("p-desc").value = "";
-    $("p-preco").value = ""; $("p-link").value = ""; $("p-selo").value = "";
+    $("p-preco").value = ""; $("p-preco-promo").value=""; $("p-video").value=""; $("p-link").value = ""; $("p-selo").value = "";
     $("p-imagem").value = ""; $("p-arquivo").value = "";
     $("p-categoria").value = "kiwify";
     $("p-destaque").checked = false; $("p-oferta").checked = false;
@@ -364,7 +388,7 @@
       id: id || "p" + new Date().getTime(),
       nome: $("p-nome").value.trim(),
       descricao: $("p-desc").value.trim(),
-      preco: $("p-preco").value.trim(),
+      preco: $("p-preco").value.trim(), precoPromo: $("p-preco-promo").value.trim(), video: $("p-video").value.trim(),
       link: $("p-link").value.trim(),
       categoria: $("p-categoria").value,
       selo: $("p-selo").value.trim(),
@@ -404,7 +428,7 @@
         btnEditar.textContent = "Editar";
         btnEditar.addEventListener("click", function () {
           $("p-id").value = p.id; $("p-nome").value = p.nome;
-          $("p-desc").value = p.descricao; $("p-preco").value = p.preco || "";
+          $("p-desc").value = p.descricao; $("p-preco").value = p.preco || ""; $("p-preco-promo").value=p.precoPromo||""; $("p-video").value=p.video||"";
           $("p-link").value = p.link; $("p-categoria").value = p.categoria;
           $("p-selo").value = p.selo || "";
           $("p-destaque").checked = !!p.destaque; $("p-oferta").checked = !!p.oferta;
