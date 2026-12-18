@@ -71,8 +71,8 @@
       destaque: true,
       oferta: true
     }    ,
-    { id: "garrafa-2l-motivacional", nome: "Garrafa 2L Motivacional", descricao: "Garrafa grande de 2 litros pra acompanhar seu treino e sua hidratação no dia a dia. Produto físico da Shopee.", preco: "R$ 34,99", comissao: "14,5%", link: "https://s.shopee.com.br/6AnRw7WlfU", imagem: "assets/garrafa-2l.jpg?v=5", categoria: "shopee", subcategoria: "fitness", selo: "Fitness", destaque: false, oferta: true },
-    { id: "fone-tws-y39", nome: "Fone TWS Y39", descricao: "Fone sem fio TWS pra música, vídeos e chamadas no dia a dia. Produto físico da Shopee.", preco: "R$ 33,15", comissao: "11,5%", link: "https://s.shopee.com.br/LpezReUkr", imagem: "assets/fone-tws-y39.jpg?v=5", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
+    { id: "garrafa-2l-motivacional", nome: "Garrafa 2L Motivacional", descricao: "Garrafa grande de 2 litros pra acompanhar seu treino e sua hidratação no dia a dia. Produto físico da Shopee.", preco: "R$ 34,99", comissao: "14,5%", link: "https://s.shopee.com.br/6AnRw7WlfU", imagem: "assets/garrafa-2l.jpg?v=6", categoria: "shopee", subcategoria: "fitness", selo: "Fitness", destaque: false, oferta: true },
+    { id: "fone-tws-y39", nome: "Fone TWS Y39", descricao: "Fone sem fio TWS pra música, vídeos e chamadas no dia a dia. Produto físico da Shopee.", preco: "R$ 33,15", comissao: "11,5%", link: "https://s.shopee.com.br/LpezReUkr", imagem: "assets/fone-tws-y39.jpg?v=6", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
     { id: "caixa-som-k12-karaoke", nome: "Caixa de Som K12 Karaokê", descricao: "Caixa de som K12 estilo karaokê pra animar festas e encontros. Produto físico da Shopee.", preco: "R$ 35,79", comissao: "10,5%", link: "https://s.shopee.com.br/4B2NYWpQK4", imagem: "assets/caixa-som-k12.jpg?v=5", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
     { id: "carregador-portatil-inducao", nome: "Carregador Portátil Indução", descricao: "Carregador portátil por indução pra manter o celular carregado fora de casa. Produto físico da Shopee.", preco: "R$ 31,79", comissao: "14,5%", link: "https://s.shopee.com.br/5AuukPbbaH", imagem: "assets/carregador-inducao.jpg?v=5", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
     { id: "smartwatch-d20", nome: "Smartwatch D20", descricao: "Relógio inteligente D20 pra acompanhar notificações e sua rotina. Produto físico da Shopee.", preco: "R$ 24,49", comissao: "18,5%", link: "https://s.shopee.com.br/8AYWJy2yTE", imagem: "assets/smartwatch-d20.jpg?v=5", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: true, oferta: true },
@@ -94,7 +94,7 @@
     tiktok: "https://www.tiktok.com/@tktkshorts1"
   };
 
-  var CHAVE_PRODUTOS = "vitrineDuuProdutosV9";
+  var CHAVE_PRODUTOS = "vitrineDuuProdutosV10";
   var CHAVE_LOJA = "vitrineDuuLojaV1";
   var CHAVE_SENHA = "vitrineDuuSenhaV1";
   var SENHA_PADRAO = "duu123";
