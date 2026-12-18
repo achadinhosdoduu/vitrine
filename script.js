@@ -72,7 +72,7 @@
     nome: "Achadinhos do Duu",
     descricao: "Achadinhos, ofertas e produtos digitais selecionados pra você 🛍️",
     instagram: "https://www.instagram.com/achadinhos.do.clube",
-    tiktok: "https://www.tiktok.com/@dudinhotktk"
+    tiktok: "https://www.tiktok.com/@tktkshorts1"
   };
 
   var CHAVE_PRODUTOS = "vitrineDuuProdutosV6";
