@@ -9,7 +9,7 @@
 <meta property="og:description" content="Produtos selecionados, ofertas e achadinhos num link só.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg?v=3">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -28,25 +28,51 @@
 <main class="container">
   <section class="busca-area" aria-label="Buscar produtos">
     <input id="busca" type="search" placeholder="🔎 Buscar produto..." autocomplete="off">
-    <div class="categorias" id="categorias" aria-label="Categorias">
-      <button class="chip ativo" data-filtro="todos">Todos</button>
-      <button class="chip" data-filtro="destaques">⭐ Destaques</button>
-      <button class="chip" data-filtro="kiwify">💚 Kiwify</button>
-      <button class="chip" data-filtro="shopee">🧡 Shopee</button>
-      <button class="chip" data-filtro="ofertas">🔥 Ofertas</button>
-      <button class="chip" data-filtro="eletronicos">🎧 Eletrônicos</button>
-      <button class="chip" data-filtro="casa-cozinha">🏠 Casa e cozinha</button>
-      <button class="chip" data-filtro="fitness">💪 Fitness</button>
-      <button class="chip" data-filtro="beleza">💄 Beleza</button>
-      <button class="chip" data-filtro="acessorios">🔌 Acessórios</button>
-      <button class="chip" data-filtro="moda">👕 Moda</button>
-    </div>
+    <nav class="areas-nav" aria-label="Áreas da vitrine">
+      <a class="area-link area-link-shopee" href="#area-shopee">🧡 Shopee<br><small>produtos físicos</small></a>
+      <a class="area-link area-link-kiwify" href="#area-kiwify">📚 Kiwify<br><small>cursos e ebooks</small></a>
+    </nav>
   </section>
 
-  <section id="ofertas" aria-label="Ofertas imperdíveis"></section>
-  <h2 class="titulo-secao" id="titulo-secao">Produtos em destaque</h2>
-  <div id="secoes" aria-live="polite"></div>
-  <p id="vazio" class="vazio" hidden>Nenhum produto encontrado aqui ainda. Tenta outra busca ou categoria 🙂</p>
+  <section id="area-shopee" class="secao-produtos secao-shopee" aria-label="Produtos físicos da Shopee">
+    <div class="secao-cabecalho">
+      <h2>🧡 Shopee</h2>
+      <p>Produtos físicos: você compra na Shopee e recebe em casa, com rastreio.</p>
+    </div>
+    <div class="categorias" aria-label="Categorias da Shopee">
+      <button class="chip ativo" data-area="shopee" data-filtro="todos">Todos</button>
+      <button class="chip" data-area="shopee" data-filtro="destaques">⭐ Destaques</button>
+      <button class="chip" data-area="shopee" data-filtro="ofertas">🔥 Ofertas</button>
+      <button class="chip" data-area="shopee" data-filtro="eletronicos">🎧 Eletrônicos</button>
+      <button class="chip" data-area="shopee" data-filtro="casa-cozinha">🏠 Casa e cozinha</button>
+      <button class="chip" data-area="shopee" data-filtro="fitness">💪 Fitness</button>
+      <button class="chip" data-area="shopee" data-filtro="beleza">💄 Beleza</button>
+      <button class="chip" data-area="shopee" data-filtro="acessorios">🔌 Acessórios</button>
+      <button class="chip" data-area="shopee" data-filtro="moda">👕 Moda</button>
+    </div>
+    <div class="grade" id="grade-shopee" aria-live="polite"></div>
+    <p id="vazio-shopee" class="vazio" hidden>Nenhum produto da Shopee aqui ainda. Tenta outra busca ou categoria 🙂</p>
+  </section>
+
+  <section id="area-kiwify" class="secao-produtos secao-kiwify" aria-label="Produtos digitais da Kiwify">
+    <div class="secao-cabecalho">
+      <h2>📚 Kiwify</h2>
+      <p>Produtos digitais: cursos, ebooks e receitas com acesso pelo celular, sem esperar entrega.</p>
+    </div>
+    <div class="categorias" aria-label="Categorias da Kiwify">
+      <button class="chip ativo" data-area="kiwify" data-filtro="todos">Todos</button>
+      <button class="chip" data-area="kiwify" data-filtro="destaques">⭐ Destaques</button>
+      <button class="chip" data-area="kiwify" data-filtro="ofertas">🔥 Ofertas</button>
+      <button class="chip" data-area="kiwify" data-filtro="cursos">🎓 Cursos</button>
+      <button class="chip" data-area="kiwify" data-filtro="ebooks">📖 Ebooks</button>
+      <button class="chip" data-area="kiwify" data-filtro="receitas">🧁 Receitas</button>
+    </div>
+    <div class="grade" id="grade-kiwify" aria-live="polite"></div>
+    <p id="vazio-kiwify" class="vazio" hidden>Nenhum produto da Kiwify aqui ainda. Tenta outra busca ou categoria 🙂</p>
+  </section>
+
+  <div id="secoes-outros"></div>
+  <p id="vazio" class="vazio" hidden>Nenhum produto encontrado. Tenta outra busca 🙂</p>
 
   <footer class="rodape">
     <p>Achadinhos do Duu • Alguns links são de afiliado: comprando por eles, você ajuda a vitrine sem pagar nada a mais.</p><p>🔒 O pagamento é feito só na Shopee ou na Kiwify oficial, ao tocar em comprar. Nunca pedimos Pix ou dados por mensagem.</p>
@@ -94,22 +120,25 @@
           <label>Preço promocional (opcional) <input id="p-preco-promo" placeholder="Ex.: R$ 14,90"></label>
           <label>URL do vídeo MP4 (opcional) <input id="p-video" type="url" placeholder="https://.../video.mp4"></label>
           <label>Link de afiliado / compra <input id="p-link" type="url" required placeholder="https://..."></label>
-          <label>Categoria
+          <label>Área / plataforma
             <select id="p-categoria">
-              <option value="kiwify">Kiwify (digital)</option>
-              <option value="shopee">Shopee</option>
+              <option value="shopee">🧡 Shopee (produto físico)</option>
+              <option value="kiwify">📚 Kiwify (produto digital)</option>
               <option value="outros">Outros</option>
             </select>
           </label>
-          <label>Subcategoria
+          <label>Subcategoria (da área escolhida)
             <select id="p-subcategoria">
               <option value="">Sem subcategoria</option>
-              <option value="eletronicos">Eletrônicos</option>
-              <option value="casa-cozinha">Casa e cozinha</option>
-              <option value="fitness">Fitness</option>
-              <option value="beleza">Beleza</option>
-              <option value="acessorios">Acessórios</option>
-              <option value="moda">Moda</option>
+              <option value="cursos">🎓 Cursos (Kiwify)</option>
+              <option value="ebooks">📖 Ebooks (Kiwify)</option>
+              <option value="receitas">🧁 Receitas (Kiwify)</option>
+              <option value="eletronicos">Eletrônicos (Shopee)</option>
+              <option value="casa-cozinha">Casa e cozinha (Shopee)</option>
+              <option value="fitness">Fitness (Shopee)</option>
+              <option value="beleza">Beleza (Shopee)</option>
+              <option value="acessorios">Acessórios (Shopee)</option>
+              <option value="moda">Moda (Shopee)</option>
               <option value="beleza-curso">Beleza (curso)</option>
               <option value="culinaria-ebook">Culinária (ebook)</option>
               <option value="culinaria-receitas">Culinária (receitas)</option>
@@ -158,6 +187,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

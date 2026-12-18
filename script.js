@@ -118,23 +118,10 @@
   var produtos = ler(CHAVE_PRODUTOS, null) || PRODUTOS_PADRAO.slice();
   produtos.forEach(function(p){ if(p.video===undefined)p.video=""; if(p.precoPromo===undefined)p.precoPromo=""; });
   var loja = ler(CHAVE_LOJA, null) || LOJA_PADRAO;
-  var filtro = "todos";
+  var filtros = { shopee: "todos", kiwify: "todos" };
   var busca = "";
   var imagemEnviada = ""; // data URL da imagem escolhida no painel
 
-  var TITULOS = {
-    todos: "Todos os produtos",
-    destaques: "Produtos em destaque",
-    kiwify: "Cursos e produtos digitais da Kiwify",
-    shopee: "Produtos da Shopee",
-    ofertas: "Ofertas especiais",
-    eletronicos: "Eletrônicos",
-    "casa-cozinha": "Casa e cozinha",
-    fitness: "Fitness",
-    beleza: "Beleza",
-    acessorios: "Acessórios",
-    moda: "Moda"
-  };
 
   function aplicarLoja() {
     $("loja-nome").textContent = loja.nome;
@@ -144,13 +131,26 @@
     document.title = loja.nome + " — Vitrine Digital";
   }
 
-  function visivel(p) {
+  function tipoDigital(p) {
+    var sub = p.subcategoria || "";
+    if (sub === "cursos" || /curso$/.test(sub)) return "cursos";
+    if (sub === "ebooks" || /ebook$/.test(sub)) return "ebooks";
+    if (sub === "receitas" || /receitas$/.test(sub)) return "receitas";
+    var texto = (p.nome + " " + (p.selo || "")).toLowerCase();
+    if (/curso/.test(texto)) return "cursos";
+    if (/ebook/.test(texto)) return "ebooks";
+    if (/receita/.test(texto)) return "receitas";
+    return "";
+  }
+
+  function visivel(p, area) {
+    var filtro = filtros[area] || "todos";
     if (filtro === "destaques" && !p.destaque) return false;
     if (filtro === "ofertas" && !p.oferta) return false;
-    if ((filtro === "kiwify" || filtro === "shopee") && p.categoria !== filtro) return false;
-    if (["eletronicos","casa-cozinha","fitness","beleza","acessorios","moda"].indexOf(filtro) !== -1 && p.subcategoria !== filtro) return false;
+    if (area === "shopee" && ["eletronicos","casa-cozinha","fitness","beleza","acessorios","moda"].indexOf(filtro) !== -1 && p.subcategoria !== filtro) return false;
+    if (area === "kiwify" && ["cursos","ebooks","receitas"].indexOf(filtro) !== -1 && tipoDigital(p) !== filtro) return false;
     if (busca) {
-      var texto = (p.nome + " " + p.descricao + " " + (p.subcategoria || "") + " " + (p.selo || "")).toLowerCase();
+      var texto = (p.nome + " " + p.descricao + " " + (p.subcategoria || "") + " " + (p.selo || "") + " " + p.categoria).toLowerCase();
       if (texto.indexOf(busca) === -1) return false;
     }
     return true;
@@ -165,11 +165,6 @@
     return esc(p.preco);
   }
 
-  var SECOES = [
-    { categoria: "kiwify", titulo: "📚 Cursos e Receitas", subtitulo: "Produtos digitais: você recebe o acesso pelo celular, sem esperar entrega." },
-    { categoria: "shopee", titulo: "🧡 Achadinhos Shopee", subtitulo: "Produtos físicos: você compra na Shopee e recebe em casa." },
-    { categoria: "outros", titulo: "🛍️ Outros achadinhos", subtitulo: "Mais ofertas selecionadas pra você." }
-  ];
 
   function cardHtml(p, oferta) {
     return '<div class="card-foto">' +
@@ -186,51 +181,49 @@
       "</div>";
   }
 
-  function renderizar() {
-    var of=$("ofertas"); of.innerHTML="";
-    if(!busca && filtro==="todos"){
-      var dest=produtos.filter(function(p){return p.oferta||p.destaque;});
-      if(dest.length){
-        var b=document.createElement("section"); b.className="secao-produtos secao-ofertas";
-        b.innerHTML='<div class="secao-cabecalho"><h2>🔥 OFERTAS IMPERDÍVEIS</h2><p>Produtos em destaque selecionados pra você.</p></div><div class="grade"></div>';
-        var g=b.querySelector(".grade");
-        dest.forEach(function(p){var c=document.createElement("article");c.className="card";c.setAttribute("data-id",p.id);c.innerHTML=cardHtml(p,true);g.appendChild(c);});
-        of.appendChild(b);
-      }
-    }
-    var secoes = $("secoes");
-    secoes.innerHTML = "";
+  function renderizarArea(area) {
+    var grade = $("grade-" + area);
+    grade.innerHTML = "";
     var achou = 0;
-    for (var s = 0; s < SECOES.length; s++) {
-      var sec = SECOES[s];
-      var itens = [];
-      for (var i = 0; i < produtos.length; i++) {
-        var p = produtos[i];
-        var cat = (p.categoria === "shopee" || p.categoria === "kiwify") ? p.categoria : "outros";
-        if (cat === sec.categoria && visivel(p)) itens.push(p);
-      }
-      if (!itens.length) continue;
-      achou += itens.length;
-      var bloco = document.createElement("section");
-      bloco.className = "secao-produtos secao-" + sec.categoria;
-      bloco.innerHTML =
-        '<div class="secao-cabecalho"><h2>' + esc(sec.titulo) + "</h2><p>" + esc(sec.subtitulo) + "</p></div>" +
-        '<div class="grade"></div>';
-      var grade = bloco.querySelector(".grade");
-      for (var j = 0; j < itens.length; j++) {
-        var card = document.createElement("article");
-        card.className = "card";
-        card.setAttribute("data-id", itens[j].id);
-        card.innerHTML = cardHtml(itens[j]);
-        grade.appendChild(card);
-      }
-      secoes.appendChild(bloco);
+    for (var i = 0; i < produtos.length; i++) {
+      var p = produtos[i];
+      if (p.categoria !== area || !visivel(p, area)) continue;
+      achou++;
+      var card = document.createElement("article");
+      card.className = "card";
+      card.setAttribute("data-id", p.id);
+      card.innerHTML = cardHtml(p, filtros[area] === "ofertas");
+      grade.appendChild(card);
     }
-    $("vazio").hidden = achou > 0;
-    $("titulo-secao").textContent = busca ? 'Resultados para "' + busca + '"' : TITULOS[filtro];
-    ligar3D();
+    $("vazio-" + area).hidden = achou > 0;
+    return achou;
   }
 
+  function renderizar() {
+    var total = renderizarArea("shopee") + renderizarArea("kiwify");
+    var outros = $("secoes-outros");
+    outros.innerHTML = "";
+    var itensOutros = produtos.filter(function (p) {
+      return p.categoria !== "shopee" && p.categoria !== "kiwify" && visivel(p, "outros");
+    });
+    if (itensOutros.length) {
+      var bloco = document.createElement("section");
+      bloco.className = "secao-produtos secao-outros";
+      bloco.innerHTML = '<div class="secao-cabecalho"><h2>🛍️ Outros achadinhos</h2><p>Mais ofertas selecionadas pra você.</p></div><div class="grade"></div>';
+      var grade = bloco.querySelector(".grade");
+      itensOutros.forEach(function (p) {
+        var card = document.createElement("article");
+        card.className = "card";
+        card.setAttribute("data-id", p.id);
+        card.innerHTML = cardHtml(p);
+        grade.appendChild(card);
+      });
+      outros.appendChild(bloco);
+      total += itensOutros.length;
+    }
+    $("vazio").hidden = total > 0;
+    ligar3D();
+  }
 
   /* Inclinação 3D dos cards seguindo mouse/dedo (só enfeite) */
   function ligar3D() {
@@ -310,8 +303,9 @@
     var p = achar(card.getAttribute("data-id"));
     if (p) abrirModal(p);
   }
-  $("secoes").addEventListener("click", cliqueCard);
-  $("ofertas").addEventListener("click", cliqueCard);
+  $("area-shopee").addEventListener("click", cliqueCard);
+  $("area-kiwify").addEventListener("click", cliqueCard);
+  $("secoes-outros").addEventListener("click", cliqueCard);
 
   var fechadores = document.querySelectorAll("[data-fechar]");
   for (var f = 0; f < fechadores.length; f++) fechadores[f].addEventListener("click", fecharModal);
@@ -321,12 +315,14 @@
     busca = this.value.toLowerCase().trim();
     renderizar();
   });
-  var chips = document.querySelectorAll(".chip");
+  var chips = document.querySelectorAll(".chip[data-area]");
   for (var c = 0; c < chips.length; c++) {
     chips[c].addEventListener("click", function () {
-      for (var j = 0; j < chips.length; j++) chips[j].className = "chip";
+      var area = this.getAttribute("data-area");
+      var irmaos = document.querySelectorAll('.chip[data-area="' + area + '"]');
+      for (var j = 0; j < irmaos.length; j++) irmaos[j].className = "chip";
       this.className = "chip ativo";
-      filtro = this.getAttribute("data-filtro");
+      filtros[area] = this.getAttribute("data-filtro");
       renderizar();
     });
   }
@@ -379,7 +375,7 @@
     $("p-id").value = ""; $("p-nome").value = ""; $("p-desc").value = "";
     $("p-preco").value = ""; $("p-preco-promo").value=""; $("p-video").value=""; $("p-link").value = ""; $("p-selo").value = "";
     $("p-imagem").value = ""; $("p-arquivo").value = "";
-    $("p-categoria").value = "kiwify"; if($("p-subcategoria")) $("p-subcategoria").value = "";
+    $("p-categoria").value = "shopee"; if($("p-subcategoria")) $("p-subcategoria").value = "";
     $("p-destaque").checked = false; $("p-oferta").checked = false;
     $("p-preview").hidden = true;
     imagemEnviada = "";
