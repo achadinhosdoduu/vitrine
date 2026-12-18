@@ -12,7 +12,7 @@
       descricao: "Curso online de unhas passo a passo pra aprender do zero e atender clientes. É curso, você aprende a fazer.",
       preco: "a partir de R$ 9,90",
       link: "https://pay.kiwify.com.br/HShIxeT?afid=InzHnrX7",
-      imagem: "assets/nails.jpg?v=5",
+      imagem: "assets/nails.jpg?v=7",
       categoria: "kiwify",
       subcategoria: "beleza-curso",
       selo: "Curso online",
@@ -25,7 +25,7 @@
       descricao: "Ebook de receitas de panetone artesanal pra fazer em casa e vender no Natal, com bônus de brigadeiro gourmet e balas de coco.",
       preco: "R$ 17,90",
       link: "https://pay.kiwify.com.br/TUkVrgQ?afid=8nZIi3p5",
-      imagem: "assets/panetone.jpg?v=5",
+      imagem: "assets/panetone.jpg?v=7",
       categoria: "kiwify",
       subcategoria: "culinaria-ebook",
       selo: "Especial de Natal",
@@ -38,7 +38,7 @@
       descricao: "Receitas de amigurumi passo a passo pra fazer peças lindas de crochê, pra presentear ou vender.",
       preco: "a partir de R$ 19,90",
       link: "https://kiwify.app/rluZR1N?afid=dbXGrRXe",
-      imagem: "assets/amigurumi.jpg?v=5",
+      imagem: "assets/amigurumi.jpg?v=7",
       categoria: "kiwify",
       subcategoria: "artesanato-receitas",
       selo: "Parceiro",
@@ -51,7 +51,7 @@
       descricao: "30 receitas de donuts americanos fofinhos igual de confeitaria, feitos em casa, + bônus.",
       preco: "R$ 19,90",
       link: "https://kiwify.app/sQpE6eT?afid=V18YHmmw",
-      imagem: "assets/donuts.jpg?v=5",
+      imagem: "assets/donuts.jpg?v=7",
       categoria: "kiwify",
       subcategoria: "culinaria-receitas",
       selo: "Parceiro",
@@ -64,27 +64,27 @@
       descricao: "Creatina monohidratada pura, pote de 300g. Produto físico: você compra na Shopee e recebe em casa.",
       preco: "R$ 39,90",
       link: "https://s.shopee.com.br/5VXkmg1uV7",
-      imagem: "assets/creatina.jpg?v=5",
+      imagem: "assets/creatina.jpg?v=7",
       categoria: "shopee",
       subcategoria: "fitness",
       selo: "Shopee",
       destaque: true,
       oferta: true
     }    ,
-    { id: "garrafa-2l-motivacional", nome: "Garrafa 2L Motivacional", descricao: "Garrafa grande de 2 litros pra acompanhar seu treino e sua hidratação no dia a dia. Produto físico da Shopee.", preco: "R$ 34,99", link: "https://s.shopee.com.br/6AnRw7WlfU", imagem: "assets/garrafa-2l.jpg?v=6", categoria: "shopee", subcategoria: "fitness", selo: "Fitness", destaque: false, oferta: true },
-    { id: "fone-tws-y39", nome: "Fone TWS Y39", descricao: "Fone sem fio TWS pra música, vídeos e chamadas no dia a dia. Produto físico da Shopee.", preco: "R$ 33,15", link: "https://s.shopee.com.br/LpezReUkr", imagem: "assets/fone-tws-y39.jpg?v=6", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
-    { id: "caixa-som-k12-karaoke", nome: "Caixa de Som K12 Karaokê", descricao: "Caixa de som K12 estilo karaokê pra animar festas e encontros. Produto físico da Shopee.", preco: "R$ 35,79", link: "https://s.shopee.com.br/4B2NYWpQK4", imagem: "assets/caixa-som-k12.jpg?v=5", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
-    { id: "carregador-portatil-inducao", nome: "Carregador Portátil Indução", descricao: "Carregador portátil por indução pra manter o celular carregado fora de casa. Produto físico da Shopee.", preco: "R$ 31,79", link: "https://s.shopee.com.br/5AuukPbbaH", imagem: "assets/carregador-inducao.jpg?v=5", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
-    { id: "smartwatch-d20", nome: "Smartwatch D20", descricao: "Relógio inteligente D20 pra acompanhar notificações e sua rotina. Produto físico da Shopee.", preco: "R$ 24,49", link: "https://s.shopee.com.br/8AYWJy2yTE", imagem: "assets/smartwatch-d20.jpg?v=5", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: true, oferta: true },
-    { id: "mini-processador-700ml", nome: "Mini Processador 700ml", descricao: "Mini processador de 700ml pra ajudar no preparo rápido na cozinha. Produto físico da Shopee.", preco: "R$ 59,59", link: "https://s.shopee.com.br/115LmqFVEM", imagem: "assets/mini-processador.jpg?v=5", categoria: "shopee", subcategoria: "casa-cozinha", selo: "Casa e cozinha", destaque: false, oferta: false },
-    { id: "mop-giratorio-inox", nome: "Mop Giratório Inox", descricao: "Mop giratório inox pra facilitar a limpeza da casa. Produto físico da Shopee.", preco: "R$ 75,90", link: "https://s.shopee.com.br/8KrwWMQr7V", imagem: "assets/mop-giratorio.jpg?v=5", categoria: "shopee", subcategoria: "casa-cozinha", selo: "Casa e cozinha", destaque: false, oferta: false },
-    { id: "kit-organizadores-acrilico", nome: "Kit Organizadores Acrílico", descricao: "Kit de organizadores de acrílico pra deixar maquiagem, banheiro ou mesa em ordem. Produto físico da Shopee.", preco: "R$ 44,90", link: "https://s.shopee.com.br/5qAbXoUlGM", imagem: "assets/organizadores-acrilico.jpg?v=5", categoria: "shopee", subcategoria: "casa-cozinha", selo: "Casa e cozinha", destaque: false, oferta: false },
-    { id: "escova-secadora-3em1", nome: "Escova Secadora 3 em 1", descricao: "Escova secadora 3 em 1 pra secar e modelar o cabelo em casa. Produto físico da Shopee.", preco: "R$ 69,99", link: "https://s.shopee.com.br/3LTGZGU88R", imagem: "assets/escova-secadora.jpg?v=5", categoria: "shopee", subcategoria: "beleza", selo: "Beleza", destaque: true, oferta: true },
-    { id: "serum-vitamina-c", nome: "Sérum Vitamina C", descricao: "Sérum de vitamina C pra sua rotina de cuidados com a pele. Produto físico da Shopee.", preco: "R$ 29,99", link: "https://s.shopee.com.br/5frBLbblvE", imagem: "assets/serum-vitamina-c.jpg?v=5", categoria: "shopee", subcategoria: "beleza", selo: "Beleza", destaque: true, oferta: true },
-    { id: "suporte-carro-celular", nome: "Suporte Carro Celular", descricao: "Suporte de celular para carro, prático pra navegação e chamadas. Produto físico da Shopee.", preco: "R$ 25,00", link: "https://s.shopee.com.br/7pvfvdEyUk", imagem: "assets/suporte-carro.jpg?v=5", categoria: "shopee", subcategoria: "acessorios", selo: "Acessórios", destaque: false, oferta: false },
-    { id: "cabo-carregador-4em1", nome: "Cabo Carregador 4 em 1", descricao: "Cabo carregador 4 em 1 pra carregar diferentes aparelhos com um só cabo. Produto físico da Shopee.", preco: "R$ 19,90", link: "https://s.shopee.com.br/1gL2aLNhG6", imagem: "assets/cabo-4em1.jpg?v=5", categoria: "shopee", subcategoria: "acessorios", selo: "Acessórios", destaque: false, oferta: false },
-    { id: "tenis-hertz", nome: "Tênis Hertz", descricao: "Tênis Hertz pra compor o visual do dia a dia. Confira tamanhos e cores na Shopee. Produto físico.", preco: "R$ 109,65", link: "https://s.shopee.com.br/5AuukoVuFj", imagem: "assets/tenis-hertz.jpg?v=5", categoria: "shopee", subcategoria: "moda", selo: "Moda", destaque: false, oferta: false },
-    { id: "camiseta-oversized", nome: "Camiseta Oversized", descricao: "Camiseta oversized de estilo streetwear. Confira tamanhos e cores na Shopee. Produto físico.", preco: "R$ 46,99", link: "https://s.shopee.com.br/7VIpX9hT0a", imagem: "assets/camiseta-oversized.jpg?v=5", categoria: "shopee", subcategoria: "moda", selo: "Moda", destaque: false, oferta: false }
+    { id: "garrafa-2l-motivacional", nome: "Garrafa 2L Motivacional", descricao: "Garrafa grande de 2 litros pra acompanhar seu treino e sua hidratação no dia a dia. Produto físico da Shopee.", preco: "R$ 34,99", link: "https://s.shopee.com.br/6AnRw7WlfU", imagem: "assets/garrafa-2l.jpg?v=7", categoria: "shopee", subcategoria: "fitness", selo: "Fitness", destaque: false, oferta: true },
+    { id: "fone-tws-y39", nome: "Fone TWS Y39", descricao: "Fone sem fio TWS pra música, vídeos e chamadas no dia a dia. Produto físico da Shopee.", preco: "R$ 33,15", link: "https://s.shopee.com.br/LpezReUkr", imagem: "assets/fone-tws-y39.jpg?v=7", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
+    { id: "caixa-som-k12-karaoke", nome: "Caixa de Som K12 Karaokê", descricao: "Caixa de som K12 estilo karaokê pra animar festas e encontros. Produto físico da Shopee.", preco: "R$ 35,79", link: "https://s.shopee.com.br/4B2NYWpQK4", imagem: "assets/caixa-som-k12.jpg?v=7", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
+    { id: "carregador-portatil-inducao", nome: "Carregador Portátil Indução", descricao: "Carregador portátil por indução pra manter o celular carregado fora de casa. Produto físico da Shopee.", preco: "R$ 31,79", link: "https://s.shopee.com.br/5AuukPbbaH", imagem: "assets/carregador-inducao.jpg?v=7", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: false, oferta: false },
+    { id: "smartwatch-d20", nome: "Smartwatch D20", descricao: "Relógio inteligente D20 pra acompanhar notificações e sua rotina. Produto físico da Shopee.", preco: "R$ 24,49", link: "https://s.shopee.com.br/8AYWJy2yTE", imagem: "assets/smartwatch-d20.jpg?v=7", categoria: "shopee", subcategoria: "eletronicos", selo: "Eletrônicos", destaque: true, oferta: true },
+    { id: "mini-processador-700ml", nome: "Mini Processador 700ml", descricao: "Mini processador de 700ml pra ajudar no preparo rápido na cozinha. Produto físico da Shopee.", preco: "R$ 59,59", link: "https://s.shopee.com.br/115LmqFVEM", imagem: "assets/mini-processador.jpg?v=7", categoria: "shopee", subcategoria: "casa-cozinha", selo: "Casa e cozinha", destaque: false, oferta: false },
+    { id: "mop-giratorio-inox", nome: "Mop Giratório Inox", descricao: "Mop giratório inox pra facilitar a limpeza da casa. Produto físico da Shopee.", preco: "R$ 75,90", link: "https://s.shopee.com.br/8KrwWMQr7V", imagem: "assets/mop-giratorio.jpg?v=7", categoria: "shopee", subcategoria: "casa-cozinha", selo: "Casa e cozinha", destaque: false, oferta: false },
+    { id: "kit-organizadores-acrilico", nome: "Kit Organizadores Acrílico", descricao: "Kit de organizadores de acrílico pra deixar maquiagem, banheiro ou mesa em ordem. Produto físico da Shopee.", preco: "R$ 44,90", link: "https://s.shopee.com.br/5qAbXoUlGM", imagem: "assets/organizadores-acrilico.jpg?v=7", categoria: "shopee", subcategoria: "casa-cozinha", selo: "Casa e cozinha", destaque: false, oferta: false },
+    { id: "escova-secadora-3em1", nome: "Escova Secadora 3 em 1", descricao: "Escova secadora 3 em 1 pra secar e modelar o cabelo em casa. Produto físico da Shopee.", preco: "R$ 69,99", link: "https://s.shopee.com.br/3LTGZGU88R", imagem: "assets/escova-secadora.jpg?v=7", categoria: "shopee", subcategoria: "beleza", selo: "Beleza", destaque: true, oferta: true },
+    { id: "serum-vitamina-c", nome: "Sérum Vitamina C", descricao: "Sérum de vitamina C pra sua rotina de cuidados com a pele. Produto físico da Shopee.", preco: "R$ 29,99", link: "https://s.shopee.com.br/5frBLbblvE", imagem: "assets/serum-vitamina-c.jpg?v=7", categoria: "shopee", subcategoria: "beleza", selo: "Beleza", destaque: true, oferta: true },
+    { id: "suporte-carro-celular", nome: "Suporte Carro Celular", descricao: "Suporte de celular para carro, prático pra navegação e chamadas. Produto físico da Shopee.", preco: "R$ 25,00", link: "https://s.shopee.com.br/7pvfvdEyUk", imagem: "assets/suporte-carro.jpg?v=7", categoria: "shopee", subcategoria: "acessorios", selo: "Acessórios", destaque: false, oferta: false },
+    { id: "cabo-carregador-4em1", nome: "Cabo Carregador 4 em 1", descricao: "Cabo carregador 4 em 1 pra carregar diferentes aparelhos com um só cabo. Produto físico da Shopee.", preco: "R$ 19,90", link: "https://s.shopee.com.br/1gL2aLNhG6", imagem: "assets/cabo-4em1.jpg?v=7", categoria: "shopee", subcategoria: "acessorios", selo: "Acessórios", destaque: false, oferta: false },
+    { id: "tenis-hertz", nome: "Tênis Hertz", descricao: "Tênis Hertz pra compor o visual do dia a dia. Confira tamanhos e cores na Shopee. Produto físico.", preco: "R$ 109,65", link: "https://s.shopee.com.br/5AuukoVuFj", imagem: "assets/tenis-hertz.jpg?v=7", categoria: "shopee", subcategoria: "moda", selo: "Moda", destaque: false, oferta: false },
+    { id: "camiseta-oversized", nome: "Camiseta Oversized", descricao: "Camiseta oversized de estilo streetwear. Confira tamanhos e cores na Shopee. Produto físico.", preco: "R$ 46,99", link: "https://s.shopee.com.br/7VIpX9hT0a", imagem: "assets/camiseta-oversized.jpg?v=7", categoria: "shopee", subcategoria: "moda", selo: "Moda", destaque: false, oferta: false }
   ];
 
   PRODUTOS_PADRAO.forEach(function (p) { if (!p.precoConferido) p.precoConferido = PRECO_CONFERIDO_PADRAO; if (p.ativo == null) p.ativo = true; });
@@ -96,7 +96,7 @@
     tiktok: "https://www.tiktok.com/@tktkshorts1"
   };
 
-  var CHAVE_PRODUTOS = "vitrineDuuProdutosV11";
+  var CHAVE_PRODUTOS = "vitrineDuuProdutosV12";
   var CHAVE_EXCLUIDOS = "vitrineDuuExcluidosV1";
   var CHAVE_BACKUP_IMPORT = "vitrineDuuBackupAntesImportarV1";
   var PRECO_CONFERIDO_PADRAO = "18/12/2026";
@@ -169,6 +169,7 @@
   if (loja.descricao == null) loja.descricao = LOJA_PADRAO.descricao;
   /* Abertura sempre em "Todos": nenhum filtro/busca salvo pode esconder produtos. */
   var filtros = { shopee: "todos", kiwify: "todos" };
+  var abaAtual = "todos"; /* menu superior: todos | shopee | kiwify */
   var busca = "";
   var imagemEnviada = ""; // data URL da imagem escolhida no painel
 
@@ -220,7 +221,7 @@
   function cardHtml(p, oferta) {
     return '<div class="card-foto">' +
         (p.selo ? '<span class="selo">' + esc(p.selo) + "</span>" : "") +
-        '<img src="' + esc(p.imagem || "assets/logo.jpg") + '" alt="' + esc(p.nome) + '" loading="lazy">' +
+        '<img src="' + esc(p.imagem || "assets/logo.jpg") + '" alt="' + esc(p.nome) + '" decoding="async" onerror="this.onerror=null;this.src=\'assets/logo.jpg?v=7\'">' +
         '<span class="loja-badge">' + (p.categoria==="shopee"?"🧡 Shopee":p.categoria==="kiwify"?"💚 Kiwify":"🛍️ Loja") + "</span>" +
         (p.video ? '<button type="button" class="btn-video" data-video="'+esc(p.id)+'" aria-label="Assistir vídeo">▶ Vídeo</button>' : "") +
       "</div>" +
@@ -253,12 +254,40 @@
     return achou;
   }
 
+  /* Menu superior TODOS/SHOPEE/KIWIFY: mostra só a(s) área(s) da aba,
+     sem misturar plataformas. Subcategorias de cada área continuam valendo. */
+  function aplicarAba() {
+    var secShopee = $("area-shopee"), secKiwify = $("area-kiwify"), outros = $("secoes-outros");
+    if (secShopee) secShopee.hidden = abaAtual === "kiwify";
+    if (secKiwify) secKiwify.hidden = abaAtual === "shopee";
+    if (outros) outros.hidden = abaAtual !== "todos";
+    var botoes = document.querySelectorAll(".aba[data-aba]");
+    for (var i = 0; i < botoes.length; i++) {
+      var ativo = botoes[i].getAttribute("data-aba") === abaAtual;
+      botoes[i].className = "aba aba-" + botoes[i].getAttribute("data-aba") + (ativo ? " ativo" : "");
+      botoes[i].setAttribute("aria-pressed", ativo ? "true" : "false");
+    }
+    var nShopee = 0, nKiwify = 0;
+    produtos.forEach(function (p) {
+      if (p.ativo === false) return;
+      if (p.categoria === "shopee") nShopee++;
+      else if (p.categoria === "kiwify") nKiwify++;
+    });
+    var ct = $("cont-todos"), cs = $("cont-shopee"), ck = $("cont-kiwify");
+    if (ct) ct.textContent = (nShopee + nKiwify) + " produtos";
+    if (cs) cs.textContent = nShopee + " físicos";
+    if (ck) ck.textContent = nKiwify + " digitais";
+  }
+
   function renderizar() {
-    var total = renderizarArea("shopee") + renderizarArea("kiwify");
+    var nShopee = renderizarArea("shopee");
+    var nKiwify = renderizarArea("kiwify");
+    var total = (abaAtual === "shopee" ? nShopee : abaAtual === "kiwify" ? nKiwify : nShopee + nKiwify);
+    aplicarAba();
     var outros = $("secoes-outros");
     if (!outros) return;
     outros.innerHTML = "";
-    var itensOutros = produtos.filter(function (p) {
+    var itensOutros = abaAtual !== "todos" ? [] : produtos.filter(function (p) {
       return p.categoria !== "shopee" && p.categoria !== "kiwify" && visivel(p, "outros");
     });
     if (itensOutros.length) {
@@ -382,6 +411,15 @@
       for (var j = 0; j < irmaos.length; j++) irmaos[j].className = "chip";
       this.className = "chip ativo";
       filtros[area] = this.getAttribute("data-filtro");
+      renderizar();
+    });
+  }
+
+  /* Menu superior TODOS/SHOPEE/KIWIFY */
+  var abas = document.querySelectorAll(".aba[data-aba]");
+  for (var b = 0; b < abas.length; b++) {
+    abas[b].addEventListener("click", function () {
+      abaAtual = this.getAttribute("data-aba");
       renderizar();
     });
   }
@@ -687,6 +725,7 @@
      já na abertura — sem depender de clique nem de filtro salvo. */
   function iniciar() {
     filtros = { shopee: "todos", kiwify: "todos" };
+    abaAtual = "todos";
     busca = "";
     var campoBusca = $("busca");
     if (campoBusca) campoBusca.value = "";

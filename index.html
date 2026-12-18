@@ -9,7 +9,7 @@
 <meta property="og:description" content="Produtos selecionados, ofertas e achadinhos num link só.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg?v=3">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -26,16 +26,17 @@
 <main class="container">
   <section class="busca-area" aria-label="Buscar produtos">
     <input id="busca" type="search" placeholder="🔎 Buscar produto..." autocomplete="off">
-    <nav class="areas-nav" aria-label="Áreas da vitrine">
-      <a class="area-link area-link-shopee" href="#area-shopee">🧡 Shopee<br><small>produtos físicos</small></a>
-      <a class="area-link area-link-kiwify" href="#area-kiwify">📚 Kiwify<br><small>cursos e ebooks</small></a>
+    <nav class="menu-abas" aria-label="Categorias da vitrine">
+      <button type="button" class="aba aba-todos ativo" data-aba="todos" aria-pressed="true">TODOS<small id="cont-todos">todos os produtos</small></button>
+      <button type="button" class="aba aba-shopee" data-aba="shopee" aria-pressed="false">🧡 SHOPEE<small id="cont-shopee">produtos físicos</small></button>
+      <button type="button" class="aba aba-kiwify" data-aba="kiwify" aria-pressed="false">📚 KIWIFY<small id="cont-kiwify">cursos e ebooks</small></button>
     </nav>
   </section>
 
   <section id="area-shopee" class="secao-produtos secao-shopee" aria-label="Produtos físicos da Shopee">
     <div class="secao-cabecalho">
-      <h2>🧡 Shopee</h2>
-      <p>Produtos físicos: você compra na Shopee e recebe em casa, com rastreio.</p>
+      <h2>🧡 SHOPEE — Produtos físicos</h2>
+      <p>15 produtos físicos selecionados: você compra na Shopee e recebe em casa, com rastreio.</p>
     </div>
     <div class="categorias" aria-label="Categorias da Shopee">
       <button class="chip ativo" data-area="shopee" data-filtro="todos">Todos</button>
@@ -54,8 +55,8 @@
 
   <section id="area-kiwify" class="secao-produtos secao-kiwify" aria-label="Produtos digitais da Kiwify">
     <div class="secao-cabecalho">
-      <h2>📚 Kiwify</h2>
-      <p>Produtos digitais: cursos, ebooks e receitas com acesso pelo celular, sem esperar entrega.</p>
+      <h2>📚 KIWIFY — Produtos digitais</h2>
+      <p>4 produtos digitais: cursos, ebooks e receitas com acesso pelo celular, sem esperar entrega.</p>
     </div>
     <div class="categorias" aria-label="Categorias da Kiwify">
       <button class="chip ativo" data-area="kiwify" data-filtro="todos">Todos</button>
@@ -187,6 +188,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>

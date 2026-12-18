@@ -209,7 +209,7 @@ label.botao-sec.arquivo { margin-bottom: 10px; }
 
 /* Capas dos produtos com animação 3D contínua */
 .card-foto{perspective:900px;overflow:hidden}
-.card-foto img{transform-style:preserve-3d;will-change:transform;animation:capa3d 5s ease-in-out infinite}
+.card-foto img{animation:none}
 .card:nth-child(2) .card-foto img{animation-delay:.7s}
 .card:nth-child(3) .card-foto img{animation-delay:1.4s}
 .card:nth-child(4) .card-foto img{animation-delay:2.1s}
@@ -251,7 +251,7 @@ body{background:#0a0a0a;background:linear-gradient(180deg,#000 0%,#1a0505 340px,
 .secao-ofertas .secao-cabecalho p{color:#fca5a5}
 .card{border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.16);border:1px solid #eee}
 .card:hover{box-shadow:0 22px 46px rgba(225,29,46,.22)}
-.card-foto{background:#111}
+.card-foto{background:#f4f4f5}
 .card-foto img{height:260px}
 .selo{background:#e11d2e}
 .loja-badge{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px}
@@ -281,3 +281,107 @@ body{background:#0a0a0a;background:linear-gradient(180deg,#000 0%,#1a0505 340px,
 /* Etapas 1-2: preco conferido + produto desativado no painel */
 .preco-conferido{font-size:12px;color:#737373;margin:-6px 0 12px}
 .lista-admin li.inativo{opacity:.55}
+
+/* Correcao imagens pretas iPhone antigo */
+.card-foto{background:#f4f4f5 !important}
+.card-foto img{animation:none !important;will-change:auto !important;transform:none}
+.card{will-change:auto}
+
+/* Ajuste final: espacamento preco/botao e alinhamento dos cards */
+.card{display:flex;flex-direction:column}
+.card-corpo{display:flex;flex-direction:column;flex:1 1 auto;padding:18px 18px 20px;transform:none}
+.card-corpo p{min-height:0}
+.preco{line-height:1.2;margin:16px 0 6px;overflow:visible}
+.preco .apartir{line-height:1.35;margin-bottom:2px}
+.preco-antigo{line-height:1.35;margin-bottom:2px}
+.preco-conferido{line-height:1.4;margin:0 0 16px}
+.botao-comprar{margin-top:auto;line-height:1.25;padding:15px 12px}
+@media(max-width:639px){
+  .card-corpo{padding:16px 16px 18px}
+  .preco{font-size:25px;margin-top:14px}
+  .preco-conferido{margin-bottom:14px}
+  .botao-comprar{font-size:15px;padding:14px 10px}
+}
+.card-corpo h3{line-height:1.2;min-height:48px}
+.card-corpo p{line-height:1.5;min-height:68px}
+@media(max-width:639px){.card-corpo h3{min-height:0}.card-corpo p{min-height:0}}
+
+/* Menu superior TODOS/SHOPEE/KIWIFY */
+.menu-abas{display:flex;gap:10px;justify-content:center;margin:16px 0 22px}
+.aba{flex:1;max-width:260px;cursor:pointer;text-align:center;font-family:inherit;font-weight:900;font-size:18px;letter-spacing:.4px;line-height:1.25;padding:14px 8px;border-radius:18px;border:2px solid #e5e5e5;background:#fff;color:#111;box-shadow:0 10px 26px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent}
+.aba small{display:block;font-size:13px;font-weight:700;color:#737373;margin-top:2px}
+.aba-shopee{border-color:#fed7aa}
+.aba-kiwify{border-color:#bfdbfe}
+.aba.ativo{color:#fff}
+.aba.ativo small{color:rgba(255,255,255,.85)}
+.aba-todos.ativo{background:#0f2040;border-color:#0f2040}
+.aba-shopee.ativo{background:#f97316;border-color:#f97316}
+.aba-kiwify.ativo{background:#2563eb;border-color:#2563eb}
+.secao-produtos[hidden],#secoes-outros[hidden]{display:none !important}
+@media(max-width:639px){.menu-abas{gap:8px}.aba{font-size:15px;padding:12px 4px;border-radius:14px}.aba small{font-size:11px}}
+
+/* Celular estreito: 2 colunas + nomes completos */
+.card-corpo h3{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word}
+@media(max-width:639px){
+.grade{display:flex;flex-wrap:wrap;margin:0 -5px}
+.card{width:calc(50% - 10px);margin:0 5px 12px}
+.card-foto img{height:auto;aspect-ratio:1/1}
+.card-corpo{padding:12px}
+.card-corpo h3{font-size:16px;line-height:1.25;min-height:60px;margin-bottom:6px}
+.card-corpo p{font-size:13px;line-height:1.45;min-height:0}
+.preco{font-size:20px}
+.botao-comprar{font-size:13px;padding:12px 6px}
+.selo{font-size:11px;padding:4px 8px;top:8px;left:8px}
+}
+
+/* Responsivo confortável: celular 2 col / tablet 2-3 col / computador 4 col */
+.container{max-width:1280px}
+.card-foto img{height:auto;aspect-ratio:1/1;object-fit:cover}
+.card-corpo h3{font-size:19px;line-height:1.3}
+.preco{font-size:26px}
+.botao-comprar{font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:center}
+/* Celular: 2 colunas ocupando bem a largura, sem zoom */
+@media(max-width:639px){
+.container{padding:8px 8px 36px}
+.secao-produtos{padding:16px 8px 4px;border-radius:20px}
+.grade{display:flex;flex-wrap:wrap;margin:0 -4px}
+.card{width:calc(50% - 8px);margin:0 4px 10px;border-radius:18px}
+.card-corpo{padding:12px 12px 14px}
+.card-corpo h3{font-size:16px;line-height:1.3;min-height:62px;margin-bottom:6px}
+.card-corpo p{font-size:13.5px;line-height:1.45;min-height:0}
+.preco{font-size:21px;margin:12px 0 4px}
+.preco .apartir{font-size:12px}
+.preco-conferido{font-size:11.5px;margin-bottom:12px}
+.botao-comprar{font-size:13.5px;letter-spacing:.2px;min-height:48px;padding:12px 4px;border-radius:12px}
+.selo{font-size:11px;padding:4px 8px;top:8px;left:8px}
+.loja-badge{font-size:11px;padding:4px 8px;top:8px;right:8px}
+}
+/* Tablet estreito: 2 colunas largas */
+@media(min-width:640px) and (max-width:899px){
+.grade{display:flex;flex-wrap:wrap;margin:0 -8px}
+.card{width:calc(50% - 16px);margin:0 8px 16px}
+}
+/* Tablet largo: 3 colunas */
+@media(min-width:900px) and (max-width:1099px){
+.grade{display:flex;flex-wrap:wrap;margin:0 -8px}
+.card{width:calc(33.333% - 16px);margin:0 8px 16px}
+}
+/* Computador: 4 colunas, cartões largos (container 1280px) */
+@media(min-width:1100px){
+.grade{display:flex;flex-wrap:wrap;margin:0 -9px}
+.card{width:calc(25% - 18px);margin:0 9px 18px}
+.card-corpo h3{min-height:50px}
+}
+
+/* Ajuste final: seções independentes + celular bem pequeno 1 coluna */
+.secao-cabecalho h2{letter-spacing:.2px}
+@media(max-width:339px){
+.grade{margin:0}
+.card{width:100%;margin:0 0 14px}
+.card-corpo h3{min-height:0;font-size:18px}
+.preco{font-size:24px}
+.botao-comprar{font-size:15px;min-height:52px}
+.menu-abas{gap:6px}
+.aba{font-size:13px;padding:11px 2px}
+.aba small{font-size:10px}
+}
