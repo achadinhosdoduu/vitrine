@@ -4,77 +4,126 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Achadinhos do Duu — Vitrine Digital</title>
-<meta name="description" content="Vitrine de achadinhos e produtos digitais selecionados pelo Duu. Ofertas da Kiwify e da Shopee num link só.">
+<meta name="description" content="Achadinhos do Duu: produtos físicos da Shopee e cursos, ebooks e receitas da Kiwify, selecionados num link só.">
 <meta property="og:title" content="Achadinhos do Duu — Vitrine Digital">
-<meta property="og:description" content="Produtos selecionados, ofertas e achadinhos num link só.">
+<meta property="og:description" content="Cursos, receitas e ofertas selecionadas num link só.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg?v=3">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
 <header class="topo">
   <div class="perfil">
-    <img class="avatar" src="assets/logo.jpg?v=3" alt="Logo Achadinhos do Duu">
+    <img class="avatar" src="assets/logo.jpg?v=3" alt="Logo Achadinhos do Duu" width="84" height="84">
     <h1 id="loja-nome">Achadinhos do Duu</h1>
-    <p id="loja-desc" class="descricao">Achadinhos, ofertas e produtos digitais selecionados pra você 🛍️</p>
-    <nav class="sociais" aria-label="Redes sociais">
-    </nav>
+    <p id="loja-desc" class="descricao">Cursos, receitas e ofertas selecionadas pra você</p>
   </div>
+  <nav class="menu-abas" aria-label="Áreas da vitrine">
+    <button type="button" class="aba aba-todos ativo" data-aba="todos" aria-pressed="true">Início<small id="cont-todos">todos os produtos</small></button>
+    <button type="button" class="aba aba-shopee" data-aba="shopee" aria-pressed="false">Shopee<small id="cont-shopee">produtos físicos</small></button>
+    <button type="button" class="aba aba-kiwify" data-aba="kiwify" aria-pressed="false">Kiwify<small id="cont-kiwify">cursos e ebooks</small></button>
+  </nav>
 </header>
 
 <main class="container">
-  <section class="busca-area" aria-label="Buscar produtos">
-    <input id="busca" type="search" placeholder="🔎 Buscar produto..." autocomplete="off">
-    <nav class="menu-abas" aria-label="Categorias da vitrine">
-      <button type="button" class="aba aba-todos ativo" data-aba="todos" aria-pressed="true">TODOS<small id="cont-todos">todos os produtos</small></button>
-      <button type="button" class="aba aba-shopee" data-aba="shopee" aria-pressed="false">🧡 SHOPEE<small id="cont-shopee">produtos físicos</small></button>
-      <button type="button" class="aba aba-kiwify" data-aba="kiwify" aria-pressed="false">📚 KIWIFY<small id="cont-kiwify">cursos e ebooks</small></button>
-    </nav>
+  <section id="home" aria-label="Destaques da vitrine">
+    <div class="banner">
+      <div class="banner-brilho" aria-hidden="true"></div>
+      <p class="banner-selo">Achadinhos selecionados</p>
+      <h2>Ofertas boas, sem enrolação</h2>
+      <p class="banner-texto">Produtos físicos que chegam na sua casa e cursos e receitas pra acessar pelo celular.</p>
+      <p class="banner-nota">Preços conferidos em 20/12/2026 • podem mudar na loja oficial</p>
+    </div>
+
+    <div class="portas">
+      <button type="button" class="porta porta-shopee" data-ir="shopee">
+        <span class="porta-titulo">Comprar produtos físicos</span>
+        <span class="porta-sub">Shopee — recebe em casa, com rastreio</span>
+        <span class="porta-cta">Ver produtos físicos →</span>
+      </button>
+      <button type="button" class="porta porta-kiwify" data-ir="kiwify">
+        <span class="porta-titulo">Explorar cursos e produtos digitais</span>
+        <span class="porta-sub">Kiwify — acesso pelo celular, sem esperar entrega</span>
+        <span class="porta-cta">Ver cursos e ebooks →</span>
+      </button>
+    </div>
   </section>
 
   <section id="area-shopee" class="secao-produtos secao-shopee" aria-label="Produtos físicos da Shopee">
-    <div class="secao-cabecalho">
-      <h2>🧡 SHOPEE — Produtos físicos</h2>
-      <p>15 produtos físicos selecionados: você compra na Shopee e recebe em casa, com rastreio.</p>
+    <div class="area-banner area-banner-shopee">
+      <h2>Shopee — Produtos físicos</h2>
+      <p>Você compra na Shopee e recebe em casa, com rastreio pelo aplicativo.</p>
+    </div>
+
+    <div class="fileira-bloco">
+      <div class="fileira-cabecalho"><h3>Produtos em destaque</h3><p>Os mais procurados da vitrine, pelos dados dos anúncios.</p></div>
+      <div class="fileira" id="fileira-destaques-shopee"></div>
+    </div>
+    <div class="fileira-bloco">
+      <div class="fileira-cabecalho"><h3>Novidades recém-adicionadas</h3><p>Acabaram de entrar na vitrine.</p></div>
+      <div class="fileira" id="fileira-novidades-shopee"></div>
+    </div>
+    <div class="fileira-bloco">
+      <div class="fileira-cabecalho"><h3>Melhores oportunidades</h3><p>Preço baixo com muita gente comprando, conferido nos anúncios.</p></div>
+      <div class="fileira" id="fileira-oportunidades-shopee"></div>
+    </div>
+
+    <div class="todos-cabecalho"><h3>Todos os produtos físicos</h3></div>
+    <div class="busca-area">
+      <input id="busca-shopee" type="search" placeholder="Buscar produto físico..." autocomplete="off" aria-label="Buscar produtos da Shopee">
     </div>
     <div class="categorias" aria-label="Categorias da Shopee">
       <button class="chip ativo" data-area="shopee" data-filtro="todos">Todos</button>
-      <button class="chip" data-area="shopee" data-filtro="destaques">⭐ Destaques</button>
-      <button class="chip" data-area="shopee" data-filtro="ofertas">🔥 Ofertas</button>
-      <button class="chip" data-area="shopee" data-filtro="eletronicos">🎧 Eletrônicos</button>
-      <button class="chip" data-area="shopee" data-filtro="casa-cozinha">🏠 Casa e cozinha</button>
-      <button class="chip" data-area="shopee" data-filtro="fitness">💪 Fitness</button>
-      <button class="chip" data-area="shopee" data-filtro="beleza">💄 Beleza</button>
-      <button class="chip" data-area="shopee" data-filtro="acessorios">🔌 Acessórios</button>
-      <button class="chip" data-area="shopee" data-filtro="moda">👕 Moda</button>
+      <button class="chip" data-area="shopee" data-filtro="destaques">Destaques</button>
+      <button class="chip" data-area="shopee" data-filtro="ofertas-novidades">Ofertas e novidades</button>
+      <button class="chip" data-area="shopee" data-filtro="eletronicos">Eletrônicos</button>
+      <button class="chip" data-area="shopee" data-filtro="casa-cozinha">Casa e cozinha</button>
+      <button class="chip" data-area="shopee" data-filtro="fitness">Fitness</button>
+      <button class="chip" data-area="shopee" data-filtro="beleza">Beleza</button>
+      <button class="chip" data-area="shopee" data-filtro="acessorios">Acessórios</button>
+      <button class="chip" data-area="shopee" data-filtro="moda">Moda</button>
+      <button class="chip" data-area="shopee" data-filtro="ferramentas">Ferramentas</button>
     </div>
     <div class="grade" id="grade-shopee" aria-live="polite"></div>
-    <p id="vazio-shopee" class="vazio" hidden>Nenhum produto da Shopee aqui ainda. Tenta outra busca ou categoria 🙂</p>
+    <p id="vazio-shopee" class="vazio" hidden>Nenhum produto físico aqui ainda. Tenta outra busca ou categoria 🙂</p>
   </section>
 
   <section id="area-kiwify" class="secao-produtos secao-kiwify" aria-label="Produtos digitais da Kiwify">
-    <div class="secao-cabecalho">
-      <h2>📚 KIWIFY — Produtos digitais</h2>
-      <p>4 produtos digitais: cursos, ebooks e receitas com acesso pelo celular, sem esperar entrega.</p>
+    <div class="area-banner area-banner-kiwify">
+      <h2>Kiwify — Cursos e produtos digitais</h2>
+      <p>Cursos, ebooks e receitas com acesso pelo celular, sem esperar entrega.</p>
+    </div>
+
+    <div class="fileira-bloco">
+      <div class="fileira-cabecalho"><h3>Destaques digitais</h3><p>Pra aprender e fazer em casa, no seu ritmo.</p></div>
+      <div class="fileira" id="fileira-destaques-kiwify"></div>
+    </div>
+
+    <div class="todos-cabecalho"><h3>Todos os produtos digitais</h3></div>
+    <div class="busca-area">
+      <input id="busca-kiwify" type="search" placeholder="Buscar curso, ebook ou receita..." autocomplete="off" aria-label="Buscar produtos da Kiwify">
     </div>
     <div class="categorias" aria-label="Categorias da Kiwify">
       <button class="chip ativo" data-area="kiwify" data-filtro="todos">Todos</button>
-      <button class="chip" data-area="kiwify" data-filtro="destaques">⭐ Destaques</button>
-      <button class="chip" data-area="kiwify" data-filtro="ofertas">🔥 Ofertas</button>
-      <button class="chip" data-area="kiwify" data-filtro="cursos">🎓 Cursos</button>
-      <button class="chip" data-area="kiwify" data-filtro="ebooks">📖 Ebooks</button>
-      <button class="chip" data-area="kiwify" data-filtro="receitas">🧁 Receitas</button>
+      <button class="chip" data-area="kiwify" data-filtro="cursos">Cursos online</button>
+      <button class="chip" data-area="kiwify" data-filtro="ebooks">E-books</button>
+      <button class="chip" data-area="kiwify" data-filtro="receitas">Receitas digitais</button>
+      <button class="chip chip-breve" data-area="kiwify" data-filtro="treinamentos" disabled title="Em breve">Treinamentos</button>
+      <button class="chip chip-breve" data-area="kiwify" data-filtro="materiais" disabled title="Em breve">Materiais educativos</button>
+      <button class="chip chip-breve" data-area="kiwify" data-filtro="outros-digitais" disabled title="Em breve">Outros digitais</button>
     </div>
     <div class="grade" id="grade-kiwify" aria-live="polite"></div>
-    <p id="vazio-kiwify" class="vazio" hidden>Nenhum produto da Kiwify aqui ainda. Tenta outra busca ou categoria 🙂</p>
+    <p id="vazio-kiwify" class="vazio" hidden>Nenhum produto digital aqui ainda. Tenta outra busca ou categoria 🙂</p>
   </section>
 
   <div id="secoes-outros"></div>
   <p id="vazio" class="vazio" hidden>Nenhum produto encontrado. Tenta outra busca 🙂</p>
 
   <footer class="rodape">
-    <p>Achadinhos do Duu • Alguns links são de afiliado: comprando por eles, você ajuda a vitrine sem pagar nada a mais.</p><p>🔒 O pagamento é feito só na Shopee ou na Kiwify oficial, ao tocar em comprar. Nunca pedimos Pix ou dados por mensagem.</p><p>Preços conferidos na data indicada em cada produto e sujeitos a alteração na Shopee/Kiwify — vale o preço da página oficial ao comprar.</p>
+    <p><strong>Achadinhos do Duu</strong> • Vitrine de afiliado: divulgamos produtos de terceiros selecionados. Alguns links são de afiliado — comprando por eles, você ajuda a vitrine sem pagar nada a mais.</p>
+    <p>🔒 O pagamento é feito só na Shopee ou na Kiwify oficial, ao tocar no botão do produto. Nunca pedimos Pix, cartão ou dados por mensagem.</p>
+    <p>Preços conferidos em 20/12/2026 e sujeitos a alteração na loja oficial — vale o preço da página oficial ao comprar. Preço com cupom pode variar pra cada pessoa.</p>
   </footer>
 </main>
 
@@ -88,9 +137,10 @@
       <span id="modal-selo" class="selo"></span>
       <h3 id="modal-nome"></h3>
       <p id="modal-desc"></p>
+      <p id="modal-meta" class="card-meta"></p>
       <div class="como-funciona"><h4>📣 Como funciona</h4><ol id="modal-como"></ol><p class="como-nota" id="modal-como-nota">Produto digital: nada chega pelos Correios, você acessa pelo celular.</p></div>
-      <p id="modal-loja" class="loja-info"></p><p id="modal-preco" class="preco"></p><p id="modal-preco-conferido" class="preco-conferido"></p>
-      <a id="modal-comprar" class="botao-comprar" href="#" target="_blank" rel="noopener sponsored">COMPRAR PRODUTO</a>
+      <p id="modal-loja" class="loja-info"></p><p id="modal-preco" class="preco"></p><p id="modal-cupom" class="preco-cupom"></p><p id="modal-preco-conferido" class="preco-conferido"></p>
+      <a id="modal-comprar" class="botao-comprar" href="#" target="_blank" rel="noopener sponsored">Conferir oferta</a>
     </div>
   </article>
 </div>
@@ -101,14 +151,12 @@
     <button class="modal-x" data-fechar-admin aria-label="Fechar painel">✕</button>
     <div class="modal-corpo">
       <h3 id="admin-titulo">⚙️ Painel da vitrine</h3>
-
       <form id="form-login">
         <label>Senha do dono
           <input id="login-senha" type="password" placeholder="Digite a senha" autocomplete="current-password">
         </label>
         <button class="botao-comprar" type="submit">Entrar</button>
       </form>
-
       <div id="painel" hidden>
         <h4>Adicionar / editar produto</h4>
         <form id="form-produto">
@@ -117,35 +165,39 @@
           <label>Descrição <textarea id="p-desc" rows="3" placeholder="Descreva o produto em poucas palavras"></textarea></label>
           <label>Preço (texto livre, pode deixar vazio) <input id="p-preco" placeholder="Ex.: R$ 19,90"></label>
           <label>Preço promocional (opcional) <input id="p-preco-promo" placeholder="Ex.: R$ 14,90"></label>
-          <label>Preço conferido em <input id="p-preco-conferido" placeholder="Ex.: 18/12/2026"></label>
+          <label>Preço conferido em <input id="p-preco-conferido" placeholder="Ex.: 20/12/2026"></label>
           <label>URL do vídeo MP4 (opcional) <input id="p-video" type="url" placeholder="https://.../video.mp4"></label>
           <label>Link de afiliado / compra <input id="p-link" type="url" required placeholder="https://..."></label>
           <label>Área / plataforma
             <select id="p-categoria">
-              <option value="shopee">🧡 Shopee (produto físico)</option>
-              <option value="kiwify">📚 Kiwify (produto digital)</option>
+              <option value="shopee">Shopee (produto físico)</option>
+              <option value="kiwify">Kiwify (produto digital)</option>
               <option value="outros">Outros</option>
             </select>
           </label>
           <label>Subcategoria (da área escolhida)
             <select id="p-subcategoria">
               <option value="">Sem subcategoria</option>
-              <option value="cursos">🎓 Cursos (Kiwify)</option>
-              <option value="ebooks">📖 Ebooks (Kiwify)</option>
-              <option value="receitas">🧁 Receitas (Kiwify)</option>
+              <option value="cursos">Cursos online (Kiwify)</option>
+              <option value="ebooks">E-books (Kiwify)</option>
+              <option value="receitas">Receitas digitais (Kiwify)</option>
+              <option value="treinamentos">Treinamentos (Kiwify)</option>
+              <option value="materiais">Materiais educativos (Kiwify)</option>
+              <option value="outros-digitais">Outros digitais (Kiwify)</option>
               <option value="eletronicos">Eletrônicos (Shopee)</option>
               <option value="casa-cozinha">Casa e cozinha (Shopee)</option>
               <option value="fitness">Fitness (Shopee)</option>
               <option value="beleza">Beleza (Shopee)</option>
               <option value="acessorios">Acessórios (Shopee)</option>
               <option value="moda">Moda (Shopee)</option>
+              <option value="ferramentas">Ferramentas (Shopee)</option>
               <option value="beleza-curso">Beleza (curso)</option>
               <option value="culinaria-ebook">Culinária (ebook)</option>
               <option value="culinaria-receitas">Culinária (receitas)</option>
               <option value="artesanato-receitas">Artesanato (receitas)</option>
             </select>
           </label>
-          <label>Selo (opcional) <input id="p-selo" placeholder="Ex.: Produto nosso, Parceiro, Novo"></label>
+          <label>Selo (opcional) <input id="p-selo" placeholder="Ex.: Novo, Destaque"></label>
           <label>Imagem por link (URL) <input id="p-imagem" type="url" placeholder="https://.../foto.jpg"></label>
           <label>…ou enviar imagem do aparelho <input id="p-arquivo" type="file" accept="image/*"></label>
           <img id="p-preview" class="preview" alt="Prévia da imagem" hidden>
@@ -157,19 +209,14 @@
             <button class="botao-sec" type="button" id="p-cancelar">Limpar</button>
           </div>
         </form>
-
         <h4>Produtos cadastrados</h4>
         <ul id="lista-admin" class="lista-admin"></ul>
-
         <h4>Dados da loja</h4>
         <form id="form-loja">
           <label>Nome da vitrine <input id="l-nome"></label>
           <label>Descrição <input id="l-desc"></label>
-          <label>Link do Instagram <input id="l-instagram" type="url"></label>
-          <label>Link do TikTok <input id="l-tiktok" type="url"></label>
           <button class="botao-sec" type="submit">Salvar dados da loja</button>
         </form>
-
         <h4>Backup e senha</h4>
         <div class="linha-botoes">
           <button class="botao-sec" type="button" id="exportar">⬇ Exportar produtos (JSON)</button>
@@ -188,6 +235,6 @@
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="script.js?v=15"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>
