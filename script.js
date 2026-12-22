@@ -1147,3 +1147,38 @@
     if (ev.persisted) iniciar();
   });
 })();
+
+/* Evolução visual premium: revelação ao rolar + inclinação 3D leve.
+   Não altera produtos, links nem compra. */
+(function () {
+  "use strict";
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function revelar(el) { el.classList.add("visivel"); }
+  if (!reduz && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) { revelar(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    var vigiar = function () {
+      document.querySelectorAll(".banner,.porta,.area-banner,.fileira-bloco,.todos-cabecalho,.card").forEach(function (el) {
+        if (!el.classList.contains("revelar")) { el.classList.add("revelar"); io.observe(el); }
+      });
+    };
+    vigiar();
+    new MutationObserver(vigiar).observe(document.body, { childList: true, subtree: true });
+  }
+  var fino = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if (!reduz && fino) {
+    document.addEventListener("pointermove", function (ev) {
+      var card = ev.target.closest ? ev.target.closest(".card") : null;
+      document.querySelectorAll(".card[data-tilt]").forEach(function (c) {
+        if (c !== card) { c.style.transform = ""; c.removeAttribute("data-tilt"); }
+      });
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - 0.5;
+      var y = (ev.clientY - r.top) / r.height - 0.5;
+      card.setAttribute("data-tilt", "1");
+      card.style.transform = "perspective(720px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-4px)";
+    }, { passive: true });
+  }
+})();
