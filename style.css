@@ -310,3 +310,23 @@ body{background:linear-gradient(180deg,#eef1f9 0,#f4f6fb 320px,#f4f6fb 100%)}
   .revelar{opacity:1;transform:none}
   .card-foto img,.card::after,.porta::after{transition:none}
 }
+
+/* ===== Achadinhos & Ofertas — identidade nova ===== */
+:root{--marca:#f2540a;--marca2:#ff8a00;--grafite:#17130f;--creme:#fff7ed}
+body{background:#fdf6ee}
+.topo{background:radial-gradient(720px 340px at 50% -60px,rgba(255,138,0,.45),transparent 65%),linear-gradient(160deg,#241a10,#17130f 60%)!important;border-bottom:3px solid var(--marca)}
+.avatar{border-radius:26%!important;border:3px solid rgba(255,138,0,.65);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.e-comercial{color:var(--marca2)}
+.aba.ativa{background:linear-gradient(135deg,var(--marca2),var(--marca))!important;color:#fff!important;border-color:transparent!important}
+.banner{background:linear-gradient(130deg,#2a1c0e,#17130f 55%,#3d1e05)!important;border:1px solid rgba(255,138,0,.45)!important}
+.banner .tom2{color:#ffb25e!important}
+.porta-shopee{background:linear-gradient(135deg,#ff8a00,#e63e00)!important}
+.card{border:1px solid #f3e2cf!important;box-shadow:0 10px 26px rgba(120,53,0,.10)!important}
+.card:hover{box-shadow:0 20px 40px rgba(120,53,0,.18)!important}
+.botao-comprar{background:linear-gradient(135deg,#ff8a00,#e63e00)!important;box-shadow:0 10px 22px rgba(242,84,10,.35)!important;font-weight:800}
+.botao-kiwify{background:linear-gradient(135deg,#5b3df0,#2b1a8f)!important;box-shadow:0 10px 22px rgba(60,40,180,.30)!important}
+.chip.ativo{background:var(--grafite)!important;color:var(--creme)!important;border-color:var(--grafite)!important}
+input[type="search"],.busca input{border:2px solid #f0d9bf!important;border-radius:999px!important}
+.preco{color:#d63d00!important}
+.aba-todos.ativo{background:linear-gradient(135deg,#ff8a00,#e63e00)!important;color:#fff!important;border-color:transparent!important}
+.aba-todos.ativo small{color:#ffe9d6!important}

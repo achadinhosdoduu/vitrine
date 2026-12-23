@@ -1,4 +1,4 @@
-/* Vitrine Digital — Achadinhos do Duu
+/* Achadinhos & Ofertas — vitrine Shopee
    Para trocar os produtos que TODO MUNDO vê no site publicado,
    edite a lista PRODUTOS_PADRAO abaixo e publique de novo.
    Versão pública sem painel administrativo: produtos fixos no código. */
@@ -454,8 +454,8 @@
   PRODUTOS_PADRAO.forEach(function (p) { if (!p.precoConferido) p.precoConferido = PRECO_CONFERIDO_PADRAO; if (p.ativo == null) p.ativo = true; });
 
   var LOJA_PADRAO = {
-    nome: "Achadinhos do Duu",
-    descricao: "Cursos, receitas e ofertas selecionadas pra você"
+    nome: "Achadinhos & Ofertas",
+    descricao: "Achadinhos e ofertas da Shopee selecionados pra você"
   };
 
   var PRECO_CONFERIDO_PADRAO = "20/12/2026";
@@ -512,9 +512,9 @@
   function aplicarLoja() {
     /* Null-safe: um elemento faltando nunca pode travar a renderização. */
     var nome = $("loja-nome"), desc = $("loja-desc");
-    if (nome) nome.textContent = loja.nome;
+    if (nome) nome.innerHTML = esc(loja.nome).replace("&amp;", '<span class="e-comercial">&amp;</span>');
     if (desc) desc.textContent = loja.descricao;
-    document.title = loja.nome + " — Vitrine Digital";
+    document.title = loja.nome + " — Ofertas da Shopee";
   }
 
   function tipoDigital(p) {
@@ -558,7 +558,7 @@
     return partes.length ? '<div class="card-meta">' + partes.join(" • ") + "</div>" : "";
   }
   function botaoTexto(p) {
-    if (p.categoria === "shopee") return "Conferir oferta";
+    if (p.categoria === "shopee") return "Ver oferta";
     if (p.formato === "curso" || tipoDigital(p) === "cursos") return "Acessar curso";
     if (p.formato === "ebook" || tipoDigital(p) === "ebooks") return "Ver ebook";
     if (p.formato === "receitas" || tipoDigital(p) === "receitas") return "Ver receitas";
@@ -718,7 +718,7 @@
     else { va.hidden=true; vv.pause(); vv.removeAttribute("src"); }
     var tipo = p.categoria === "shopee" ? "fisico" : (/curso/i.test(p.nome + " " + (p.selo || "")) ? "curso" : (/matem/i.test(p.nome) ? "ebook" : "receitas"));
     var passos = tipo === "fisico"
-      ? ["Toque em Conferir oferta pra abrir o produto na Shopee.", "Confira o preço e o frete, e finalize a compra na Shopee.", "Pronto: o produto chega na sua casa, com rastreio pelo aplicativo."]
+      ? ["Toque em Ver oferta pra abrir o produto na Shopee.", "Confira o preço e o frete, e finalize a compra na Shopee.", "Pronto: o produto chega na sua casa, com rastreio pelo aplicativo."]
       : tipo === "curso"
       ? ["Toque no botão do produto e pague no Pix ou cartão na Kiwify.", "Você recebe o acesso ao curso no seu e-mail.", "Assista às aulas pelo celular, no seu ritmo, e pratique passo a passo."]
       : tipo === "ebook"
