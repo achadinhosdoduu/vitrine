@@ -1,7 +1,7 @@
 /* Vitrine Digital — Achadinhos do Duu
    Para trocar os produtos que TODO MUNDO vê no site publicado,
    edite a lista PRODUTOS_PADRAO abaixo e publique de novo.
-   O painel administrativo salva alterações neste navegador (localStorage). */
+   Versão pública sem painel administrativo: produtos fixos no código. */
 (function () {
   "use strict";
 
@@ -458,27 +458,8 @@
     descricao: "Cursos, receitas e ofertas selecionadas pra você"
   };
 
-  var CHAVE_PRODUTOS = "vitrineDuuProdutosV13";
-  var CHAVE_EXCLUIDOS = "vitrineDuuExcluidosV1";
-  var CHAVE_BACKUP_IMPORT = "vitrineDuuBackupAntesImportarV1";
   var PRECO_CONFERIDO_PADRAO = "20/12/2026";
-  var CHAVE_LOJA = "vitrineDuuLojaV1";
-  var CHAVE_SENHA = "vitrineDuuSenhaV1";
-  var SENHA_PADRAO = "duu123";
 
-  function ler(chave, padrao) {
-    try {
-      var bruto = window.localStorage.getItem(chave);
-      return bruto ? JSON.parse(bruto) : padrao;
-    } catch (e) { return padrao; }
-  }
-  function salvar(chave, valor) {
-    try { window.localStorage.setItem(chave, JSON.stringify(valor)); return true; }
-    catch (e) {
-      try { toast("⚠️ Não consegui salvar neste aparelho (memória cheia?). Exporte um backup JSON."); } catch (e2) {}
-      return false;
-    }
-  }
   function $(id) { return document.getElementById(id); }
   function esc(texto) {
     return String(texto == null ? "" : texto)
@@ -520,25 +501,12 @@
     }
     return validos.length ? validos : null;
   }
-  var produtos = normalizarProdutos(ler(CHAVE_PRODUTOS, null)) || PRODUTOS_PADRAO.slice();
-  var excluidos = ler(CHAVE_EXCLUIDOS, []);
-  if (!excluidos || typeof excluidos.length !== "number") excluidos = [];
-  (function completarPadrao() {
-    var ids = {};
-    produtos.forEach(function (p) { ids[p.id] = true; });
-    PRODUTOS_PADRAO.forEach(function (p) {
-      if (!ids[p.id] && excluidos.indexOf(p.id) === -1) produtos.push(p);
-    });
-  })();
-  var lojaSalva = ler(CHAVE_LOJA, null);
-  var loja = (lojaSalva && typeof lojaSalva === "object") ? lojaSalva : LOJA_PADRAO;
-  if (!loja.nome) loja.nome = LOJA_PADRAO.nome;
-  if (loja.descricao == null) loja.descricao = LOJA_PADRAO.descricao;
+  var produtos = normalizarProdutos(PRODUTOS_PADRAO.slice()) || [];
+  var loja = LOJA_PADRAO;
   /* Abertura sempre em "Todos": nenhum filtro/busca salvo pode esconder produtos. */
   var filtros = { shopee: "todos", kiwify: "todos" };
   var abaAtual = "todos"; /* menu superior: todos | shopee | kiwify */
   var buscas = { shopee: "", kiwify: "" };
-  var imagemEnviada = ""; // data URL da imagem escolhida no painel
 
 
   function aplicarLoja() {
@@ -838,287 +806,8 @@
     toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
   }
 
-  /* Painel administrativo */
-  function senhaAtual() {
-    try { return window.localStorage.getItem(CHAVE_SENHA) || SENHA_PADRAO; }
-    catch (e) { return SENHA_PADRAO; }
-  }
-  function abrirAdmin() {
-    $("admin").hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-  function fecharAdmin() {
-    $("admin").hidden = true;
-    document.body.style.overflow = "";
-  }
-  if (/[?&]admin=1/.test(location.search)) abrirAdmin();
-  var fechadoresAdmin = document.querySelectorAll("[data-fechar-admin]");
-  for (var a = 0; a < fechadoresAdmin.length; a++) fechadoresAdmin[a].addEventListener("click", fecharAdmin);
-
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" || ev.keyCode === 27) { fecharModal(); fecharAdmin(); }
-  });
-
-  $("form-login").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if ($("login-senha").value === senhaAtual()) {
-      $("form-login").hidden = true;
-      $("painel").hidden = false;
-      preencherLoja();
-      renderizarAdmin();
-      toast("Bem-vindo, Duu! 👋");
-    } else {
-      toast("Senha errada 😕");
-    }
-  });
-
-  function limparForm() {
-    $("p-id").value = ""; $("p-nome").value = ""; $("p-desc").value = "";
-    $("p-preco").value = ""; $("p-preco-promo").value=""; if($("p-preco-conferido")) $("p-preco-conferido").value=""; $("p-video").value=""; $("p-link").value = ""; $("p-selo").value = "";
-    $("p-imagem").value = ""; $("p-arquivo").value = "";
-    $("p-categoria").value = "shopee"; if($("p-subcategoria")) $("p-subcategoria").value = "";
-    $("p-destaque").checked = false; $("p-oferta").checked = false; if($("p-ativo")) $("p-ativo").checked = true;
-    $("p-preview").hidden = true;
-    imagemEnviada = "";
-  }
-  $("p-cancelar").addEventListener("click", limparForm);
-
-  $("p-arquivo").addEventListener("change", function () {
-    var arquivo = this.files && this.files[0];
-    if (!arquivo) return;
-    if (arquivo.size > 1500000) toast("⚠️ Imagem grande: pode não caber no salvamento do aparelho. Prefira foto leve ou link da imagem.");
-    var leitor = new FileReader();
-    leitor.onload = function () {
-      imagemEnviada = leitor.result;
-      var prev = $("p-preview");
-      prev.src = imagemEnviada;
-      prev.hidden = false;
-    };
-    leitor.readAsDataURL(arquivo);
-  });
-  $("p-imagem").addEventListener("input", function () {
-    if (this.value) {
-      imagemEnviada = "";
-      var prev = $("p-preview");
-      prev.src = this.value;
-      prev.hidden = false;
-    }
-  });
-
-  $("form-produto").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var id = $("p-id").value;
-    var dados = {
-      id: id || "p" + new Date().getTime(),
-      nome: $("p-nome").value.trim(),
-      descricao: $("p-desc").value.trim(),
-      preco: $("p-preco").value.trim(), precoPromo: $("p-preco-promo").value.trim(), precoConferido: ($("p-preco-conferido") ? $("p-preco-conferido").value.trim() : "") || PRECO_CONFERIDO_PADRAO, video: $("p-video").value.trim(),
-      link: $("p-link").value.trim(),
-      categoria: $("p-categoria").value, subcategoria: $("p-subcategoria") ? $("p-subcategoria").value : "",
-      selo: $("p-selo").value.trim(),
-      imagem: imagemEnviada || $("p-imagem").value.trim() || "assets/logo.jpg",
-      destaque: $("p-destaque").checked,
-      oferta: $("p-oferta").checked,
-      ativo: $("p-ativo") ? $("p-ativo").checked : true
-    };
-    if (!dados.nome || !dados.link) { toast("Preencha nome e link do produto"); return; }
-    var existente = id ? achar(id) : null;
-    if (existente) {
-      for (var k in dados) existente[k] = dados[k];
-      toast("Produto atualizado ✅");
-    } else {
-      produtos.push(dados);
-      toast("Produto adicionado ✅");
-    }
-    excluidos = excluidos.filter(function (x) { return x !== dados.id; });
-    salvar(CHAVE_EXCLUIDOS, excluidos);
-    salvar(CHAVE_PRODUTOS, produtos);
-    limparForm();
-    renderizar();
-    renderizarAdmin();
-  });
-
-  function renderizarAdmin() {
-    var lista = $("lista-admin");
-    lista.innerHTML = "";
-    for (var i = 0; i < produtos.length; i++) {
-      (function (p) {
-        var li = document.createElement("li");
-        li.innerHTML =
-          '<img src="' + esc(p.imagem || "assets/logo.jpg") + '" alt="">' +
-          '<div class="info"><b>' + esc(p.nome) + "</b><span>" +
-            esc(p.categoria) + (p.subcategoria ? " / " + esc(p.subcategoria) : "") + (p.preco ? " • " + esc(p.preco) : "") +
-            (p.destaque ? " • ⭐" : "") + (p.oferta ? " • 🔥" : "") + (p.ativo === false ? " • ⏸️ desativado" : " • ✅ ativo") +
-          "</span></div>";
-        var btnEditar = document.createElement("button");
-        btnEditar.type = "button";
-        btnEditar.textContent = "Editar";
-        btnEditar.addEventListener("click", function () {
-          $("p-id").value = p.id; $("p-nome").value = p.nome;
-          $("p-desc").value = p.descricao; $("p-preco").value = p.preco || ""; $("p-preco-promo").value=p.precoPromo||""; if($("p-preco-conferido")) $("p-preco-conferido").value=p.precoConferido||""; $("p-video").value=p.video||"";
-          $("p-link").value = p.link; $("p-categoria").value = p.categoria; if($("p-subcategoria")) $("p-subcategoria").value = p.subcategoria || "";
-          $("p-selo").value = p.selo || "";
-          $("p-destaque").checked = !!p.destaque; $("p-oferta").checked = !!p.oferta; if($("p-ativo")) $("p-ativo").checked = p.ativo !== false;
-          if (p.imagem && p.imagem.indexOf("data:") === 0) {
-            imagemEnviada = p.imagem; $("p-imagem").value = "";
-          } else {
-            imagemEnviada = ""; $("p-imagem").value = p.imagem || "";
-          }
-          var prev = $("p-preview");
-          prev.src = p.imagem || "assets/logo.jpg";
-          prev.hidden = false;
-          toast("Editando: " + p.nome);
-        });
-        if (p.ativo === false) li.className = "inativo";
-        var btnAtivo = document.createElement("button");
-        btnAtivo.type = "button";
-        btnAtivo.textContent = p.ativo === false ? "Ativar" : "Desativar";
-        btnAtivo.addEventListener("click", function () {
-          p.ativo = p.ativo === false ? true : false;
-          salvar(CHAVE_PRODUTOS, produtos);
-          renderizar();
-          renderizarAdmin();
-          toast(p.ativo ? "Produto ativado ✅" : "Produto desativado (some da vitrine) ⏸️");
-        });
-        var btnExcluir = document.createElement("button");
-        btnExcluir.type = "button";
-        btnExcluir.className = "excluir";
-        btnExcluir.textContent = "Excluir";
-        btnExcluir.addEventListener("click", function () {
-          if (!window.confirm('Excluir "' + p.nome + '" da vitrine?')) return;
-          produtos = produtos.filter(function (x) { return x.id !== p.id; });
-          if (excluidos.indexOf(p.id) === -1) excluidos.push(p.id);
-          salvar(CHAVE_EXCLUIDOS, excluidos);
-          salvar(CHAVE_PRODUTOS, produtos);
-          renderizar();
-          renderizarAdmin();
-          toast("Produto excluído");
-        });
-        li.appendChild(btnEditar);
-        li.appendChild(btnAtivo);
-        li.appendChild(btnExcluir);
-        lista.appendChild(li);
-      })(produtos[i]);
-    }
-  }
-
-  function preencherLoja() {
-    $("l-nome").value = loja.nome;
-    $("l-desc").value = loja.descricao;
-  }
-  $("form-loja").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    loja = {
-      nome: $("l-nome").value.trim() || LOJA_PADRAO.nome,
-      descricao: $("l-desc").value.trim()
-    };
-    salvar(CHAVE_LOJA, loja);
-    aplicarLoja();
-    toast("Dados da loja salvos ✅");
-  });
-
-  $("exportar").addEventListener("click", function () {
-    var limpos = produtos.map(function (p) { var c = {}; for (var k in p) if (k !== "comissao") c[k] = p[k]; return c; });
-    var conteudo = JSON.stringify({ loja: loja, produtos: limpos, excluidos: excluidos }, null, 2);
-    var blob = new Blob([conteudo], { type: "application/json" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "produtos-vitrine-duu.json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    toast("Backup baixado ⬇");
-  });
-
-  function urlValida(u, permitirRelativa) {
-    if (!u) return true;
-    if (permitirRelativa && /^assets\//.test(u)) return true;
-    if (/^data:image\//.test(u)) return true;
-    try { var x = new URL(u); return x.protocol === "http:" || x.protocol === "https:"; }
-    catch (e) { return false; }
-  }
-  $("importar").addEventListener("change", function () {
-    var arquivo = this.files && this.files[0];
-    if (!arquivo) return;
-    var leitor = new FileReader();
-    leitor.onload = function () {
-      try {
-        var dados = JSON.parse(leitor.result);
-        var lista = (dados && dados.produtos) || dados;
-        if (!lista || typeof lista.length !== "number" || !lista.length) throw new Error("lista vazia ou formato errado");
-        var idsVistos = {};
-        for (var i = 0; i < lista.length; i++) {
-          var p = lista[i];
-          if (!p || typeof p !== "object" || !p.nome || !p.link) throw new Error("produto " + (i + 1) + " sem nome ou link");
-          if (!urlValida(String(p.link), false)) throw new Error("link inválido em " + p.nome);
-          if (p.imagem && !urlValida(String(p.imagem), true)) throw new Error("imagem inválida em " + p.nome);
-          if (p.video && !urlValida(String(p.video), false)) throw new Error("vídeo inválido em " + p.nome);
-          var idv = String(p.id || ("p" + i));
-          if (idsVistos[idv]) throw new Error("id duplicado: " + idv);
-          idsVistos[idv] = true;
-        }
-        var normalizados = normalizarProdutos(lista);
-        if (!normalizados || normalizados.length !== lista.length) throw new Error("algum produto não passou na validação");
-        if (!window.confirm("Importar " + normalizados.length + " produtos? Um backup automático do estado atual será baixado antes.")) return;
-        /* Backup automático antes de sobrescrever: baixa JSON + guarda no aparelho. */
-        var backup = JSON.stringify({ loja: loja, produtos: produtos, excluidos: excluidos, backupEm: new Date().toISOString() }, null, 2);
-        salvar(CHAVE_BACKUP_IMPORT, backup);
-        try {
-          var blobB = new Blob([backup], { type: "application/json" });
-          var urlB = URL.createObjectURL(blobB);
-          var aB = document.createElement("a");
-          aB.href = urlB; aB.download = "backup-antes-de-importar-vitrine-duu.json";
-          document.body.appendChild(aB); aB.click(); document.body.removeChild(aB);
-          setTimeout(function () { URL.revokeObjectURL(urlB); }, 1000);
-        } catch (eB) {}
-        produtos = normalizados;
-        /* Importação é definitiva: padrão que não veio no arquivo não volta sozinho. */
-        excluidos = (dados && dados.excluidos && typeof dados.excluidos.length === "number") ? dados.excluidos.slice() : [];
-        PRODUTOS_PADRAO.forEach(function (pd) {
-          if (!idsVistos[pd.id] && excluidos.indexOf(pd.id) === -1) excluidos.push(pd.id);
-        });
-        if (dados && dados.loja && typeof dados.loja === "object" && dados.loja.nome) loja = dados.loja;
-        salvar(CHAVE_EXCLUIDOS, excluidos);
-        salvar(CHAVE_PRODUTOS, produtos);
-        salvar(CHAVE_LOJA, loja);
-        aplicarLoja();
-        renderizar();
-        renderizarAdmin();
-        preencherLoja();
-        toast("Produtos importados ✅ (backup anterior baixado)");
-      } catch (e) {
-        toast("Importação recusada: " + (e && e.message ? e.message : "arquivo inválido") + " 😕 Nada foi alterado.");
-      }
-    };
-    leitor.readAsText(arquivo);
-    this.value = "";
-  });
-
-  $("resetar").addEventListener("click", function () {
-    if (!window.confirm("Restaurar os produtos padrão? Suas alterações neste aparelho serão apagadas.")) return;
-    produtos = PRODUTOS_PADRAO.slice();
-    loja = LOJA_PADRAO;
-    excluidos = [];
-    salvar(CHAVE_EXCLUIDOS, excluidos);
-    salvar(CHAVE_PRODUTOS, produtos);
-    salvar(CHAVE_LOJA, loja);
-    aplicarLoja();
-    renderizar();
-    renderizarAdmin();
-    preencherLoja();
-    toast("Vitrine restaurada ✅");
-  });
-
-  $("form-senha").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var nova = $("nova-senha").value.trim();
-    if (nova.length < 4) { toast("Senha precisa de pelo menos 4 caracteres"); return; }
-    try { window.localStorage.setItem(CHAVE_SENHA, nova); }
-    catch (e) { toast("⚠️ Não consegui salvar a senha neste aparelho."); return; }
-    $("nova-senha").value = "";
-    toast("Senha trocada ✅");
+    if (ev.key === "Escape" || ev.keyCode === 27) fecharModal();
   });
 
   /* Inicialização: força "Todos" nas duas áreas, limpa a busca e renderiza
