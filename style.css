@@ -213,39 +213,6 @@ button { font-family: inherit; cursor: pointer; }
 .como-nota { font-size: 13px; }
 .loja-info { font-weight: 700; color: #17203a !important; margin-top: 14px; }
 
-/* ---------- Admin ---------- */
-.admin-caixa { max-width: 640px; }
-.admin-caixa h4 { margin: 20px 0 10px; font-size: 17px; }
-.admin-caixa label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
-.admin-caixa input[type="text"], .admin-caixa input:not([type="checkbox"]):not([type="file"]),
-.admin-caixa textarea, .admin-caixa select {
-  width: 100%; margin-top: 5px; padding: 11px 12px; font-size: 16px;
-  border: 1px solid #d5dbee; border-radius: 12px; background: #fff; color: #17203a;
-}
-.admin-caixa label.check { font-weight: 500; }
-.preview { max-width: 160px; border-radius: 12px; margin-bottom: 12px; }
-.linha-botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.botao-sec {
-  border: 1px solid #d5dbee; background: #fff; color: #2a3757; border-radius: 12px;
-  padding: 11px 16px; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-block;
-}
-.botao-sec.perigo { color: #b91c1c; border-color: #f3c2c2; }
-.lista-admin { list-style: none; }
-.lista-admin li {
-  display: flex; align-items: center; gap: 10px; padding: 8px 0;
-  border-bottom: 1px solid #edf0f8; flex-wrap: wrap;
-}
-.lista-admin img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; }
-.lista-admin .info { flex: 1; min-width: 140px; }
-.lista-admin .info b { display: block; font-size: 14px; }
-.lista-admin .info span { font-size: 12px; color: #5a6685; }
-.lista-admin li.inativo { opacity: .55; }
-.lista-admin button {
-  border: 1px solid #d5dbee; background: #fff; border-radius: 10px;
-  padding: 7px 12px; font-size: 13px; font-weight: 700; color: #2a3757;
-}
-.lista-admin button.excluir { color: #b91c1c; }
-.ajuda { font-size: 13px; color: #5a6685; margin-top: 14px; }
 
 .toast {
   position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80;
@@ -293,7 +260,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ===== Evolução visual premium (21/12/2026) — camada sobre a 2.0 =====
-   Só apresentação: produtos, preços, links e painel intocados.
+   Só apresentação: produtos, preços e links intocados.
    Anima apenas transform/opacity; sem bibliotecas, sem vídeo. */
 :root{--navy:#0b1226;--navy2:#16264d;--gold:#d4a94e;--gold2:#f0cf8a}
 body{background:linear-gradient(180deg,#eef1f9 0,#f4f6fb 320px,#f4f6fb 100%)}
